@@ -36,11 +36,22 @@ main{padding:28px 32px 40px}
 .footer{border-top:1px solid var(--line);margin-top:28px;padding-top:15px;font-size:12px;color:var(--muted)}
 .footer p{margin:4px 0}
 @media(max-width:700px){header{padding:23px 18px}main{padding:22px 14px 30px}.tools{grid-template-columns:1fr}.service{padding:16px}.service-title{font-size:21px}.tool{padding:17px}.service-head{gap:10px}.service-icon{width:42px;height:42px}}
+.notice{display:flex;align-items:flex-start;gap:12px;margin:0 0 24px;padding:16px 18px;background:#edf3fc;border-left:4px solid var(--blue);border-radius:3px;color:var(--ink)}
+.notice svg{width:22px;height:22px;flex:0 0 22px;margin-top:2px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.notice h2{font-size:16px;font-weight:600;color:var(--blue-dark);margin:0 0 5px}
+.notice p{font-size:14px;line-height:1.6;margin:0}
+.notice p+p{margin-top:6px}
 </style>
 </head>
 <body>
 <header><div class="wrap"><h1>Seguro-Desemprego e Abono Salarial</h1><p>Central de ferramentas de apoio à análise</p></div></header>
 <main>
+<aside class="notice" aria-labelledby="aviso-institucional">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+  <div><h2 id="aviso-institucional">Aviso sobre a natureza da iniciativa</h2>
+  <p>Esta central é uma iniciativa independente e colaborativa, desenvolvida e mantida por servidores públicos do Ministério do Trabalho e Emprego (MTE), entusiastas da inovação e do aprimoramento das rotinas de trabalho, com o objetivo de disponibilizar ferramentas auxiliares de apoio à análise do Seguro-Desemprego e do Abono Salarial.</p>
+  <p><strong>Não se trata de uma plataforma oficial do MTE.</strong> Os resultados apresentados possuem caráter auxiliar e não substituem os sistemas oficiais, a observância da legislação vigente nem a análise de cada caso concreto.</p></div>
+</aside>
 <p class="intro">Selecione o serviço e a calculadora que deseja utilizar.</p>
 <section class="service" aria-labelledby="seguro">
   <div class="service-head">
@@ -62,7 +73,7 @@ main{padding:28px 32px 40px}
   </div>
   <div class="empty-wrap"><span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M12 4v16"/></svg></span><p class="empty">As calculadoras deste serviço aparecerão aqui à medida que forem sendo criadas.</p></div>
 </section>
-<footer class="footer"><p>Ferramentas auxiliares de conferência. Não constituem sistema oficial do Ministério do Trabalho e Emprego nem substituem a análise das normas vigentes e dos dados do requerimento.</p><p>Os cálculos são realizados no próprio navegador.</p></footer>
+<footer class="footer"><p>Os cálculos são realizados no próprio navegador.</p></footer>
 </main>
 </body>
 </html>
