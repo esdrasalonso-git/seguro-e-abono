@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seguro-Desemprego - Dias entre datas</title>
+<style>
+:root{color-scheme:light;--blue:#1351b4;--blue-dark:#0c326f;--navy:#0c326f;--ink:#262626;--muted:#555b61;--line:#d5d5d5;--bg:#f8f8f8;--white:#fff;--green:#176248}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Rawline","Raleway","Segoe UI",Arial,sans-serif}
+header{background:var(--blue);color:var(--white);border-bottom:1px solid var(--blue-dark);border-top:5px solid var(--blue);padding:29px 32px 27px}
+header .wrap,main{max-width:1160px;margin:auto}
+h1{font-size:clamp(25px,3.5vw,34px);font-weight:600;line-height:1.25;letter-spacing:-.45px;margin:0 0 6px}
+header p{color:#ffffff;margin:0;font-size:16px;font-weight:400}
+main{padding:28px 32px 40px}
+.back-home{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:14px;font-weight:600;text-decoration:none;margin-bottom:18px}
+.back-home:hover{text-decoration:underline}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:23px;color:var(--muted);font-size:14px}
+.tag{white-space:nowrap;font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start}
+.card{background:var(--white);border:1px solid #e5e5e5;border-radius:2px;box-shadow:0 2px 5px #00000012;min-width:0;overflow:hidden}
+.head{padding:20px 24px 15px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.section-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#eaf1fc;color:var(--blue);flex:0 0 auto}
+.section-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:21px;line-height:1.3;font-weight:500;color:var(--blue);margin:0 0 4px}
+.head p,.small{color:var(--muted);font-size:13px;margin:0}
+.content{padding:22px 24px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 14px}
+.fields>div{min-width:0}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+input,select{width:100%;min-width:0;min-height:44px;border:1px solid #888;border-radius:4px;padding:9px 11px;background:white;color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:20px}
+button{border:1px solid transparent;padding:9px 18px;border-radius:24px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px;transition:background .15s}
+button:focus-visible,.back-home:focus-visible,summary:focus-visible{outline:3px solid #f3c34d;outline-offset:3px}
+.primary{background:var(--blue);color:white}.primary:hover{background:var(--blue-dark)}
+.secondary{background:white;color:var(--blue);border-color:var(--blue)}.secondary:hover,.link:hover{background:#eaf1fc}
+.link{background:transparent;color:var(--blue);padding:8px 12px;font-size:13px}
+.result{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+.placeholder{color:var(--muted);font-size:13px;padding:12px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.metric{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:12px 10px}
+.metric span{display:block;color:var(--muted);font-size:12px;line-height:1.35;min-height:32px}
+.metric strong{font-size:26px;line-height:1.25;font-weight:600;color:var(--blue-dark);font-variant-numeric:tabular-nums}
+.result-label{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.35px;text-transform:uppercase;margin:20px 0 9px}
+.parcelas{display:flex;flex-wrap:wrap;gap:7px}
+.parcela{display:grid;place-items:center;min-width:42px;height:42px;background:#f0f0f0;color:var(--muted);border:1px solid var(--line);border-radius:4px;font-weight:600}
+.parcela.yes{background:#eaf1fc;color:var(--blue-dark);border-color:#93b5e6}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:9px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:#eaf1fc;border:1px solid #93b5e6;margin-right:4px}.legend i.no{background:#f0f0f0;border-color:var(--line)}
+.summary{font-size:21px;font-weight:600;color:var(--blue-dark);margin:9px 0}
+.detail{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.65}
+.warn,.error{padding:11px 12px;border-radius:4px;font-size:13px;margin-top:13px}
+.warn{background:#fff7e8;color:#80531a;border:1px solid #efdbb6}.error{background:#fff0ee;color:#992e2b;border:1px solid #edc3bd}
+.big{font-size:34px;line-height:1.25;font-weight:600;letter-spacing:-.45px;color:var(--blue-dark)}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:13px}
+summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;font-weight:600;color:var(--blue-dark);background:#eee}tr.active td{background:#eaf1fc;font-weight:600;color:var(--blue-dark)}
+.footer{border-top:1px solid var(--line);margin-top:28px;padding-top:15px;font-size:12px;color:var(--muted)}.footer p{margin:4px 0}
+.hidden{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+@media(max-width:700px){header{padding:23px 18px}main{padding:22px 14px 30px}.head,.content{padding:17px}.section-icon{width:42px;height:42px}h2{font-size:20px}}
+@media(max-width:420px){.fields{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}.metric{padding:9px 7px}.metric strong{font-size:23px}}
+@media print{body{background:white}header{background:white;color:var(--ink);padding:10px 0;border-top:0}header p{color:var(--muted)}.actions,.intro,.back-home{display:none}main{padding:10px 0}.grid{display:block}.card{margin-bottom:15px;break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Seguro-Desemprego - Dias entre datas</h1><p>Cálculo de dias e parcelas</p></div></header>
+<main>
+<a class="back-home" href="index.html">← Voltar à central de ferramentas</a>
+<div class="intro"><span>Informe as datas e calcule as parcelas conforme a lógica da planilha de referência.</span><span class="tag">Versão 1.4</span></div>
+<div class="grid">
+<section class="card"><div class="head"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-11 0v2h4v-2"/></svg></span><div><h2>Demissão e reemprego</h2><p>Quantidade de parcelas pelo tempo de desemprego.</p></div></div><div class="content">
+<form id="form2"><div class="fields"><div><label for="dem2">Data da demissão</label><input id="dem2" type="date" required></div><div><label for="reemp">Data do reemprego</label><input id="reemp" type="date" required></div></div><div class="actions"><button class="primary" type="submit">Calcular parcelas</button><button class="secondary" type="reset">Limpar</button><button class="link" type="button" id="example2">Testar exemplo</button></div></form>
+<div class="result" id="out2" aria-live="polite"><div class="placeholder">O resultado do cálculo será exibido aqui.</div></div>
+<details open><summary>Tabela de referência</summary><table><thead><tr><th>Dias em desemprego</th><th>Parcelas</th></tr></thead><tbody id="ranges"></tbody></table><p class="small" style="margin-top:10px">A 6ª e a 7ª parcelas são adicionais, quando existentes. O resultado não confirma a quantidade habilitada no sistema.</p></details>
+</div></section>
+<section class="card"><div class="head"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v8m-4-4h8"/></svg></span><div><h2>Benefício previdenciário</h2><p>Apuração das parcelas considerando DIB e DCB.</p></div></div><div class="content">
+<form id="form1"><div class="fields"><div><label for="dem1">Data da demissão</label><input type="date" id="dem1" required></div><div><label for="n">Parcelas no sistema</label><select id="n" required><option value="" selected>Selecione</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div><div><label for="dib">DIB — Início do benefício</label><input type="date" id="dib" required></div><div><label for="dcb">DCB — Cessação do benefício</label><input type="date" id="dcb" required></div></div>
+<div class="actions"><button class="primary" type="submit">Calcular parcelas</button><button class="secondary" type="reset">Limpar</button><button class="link" type="button" id="example">Testar exemplo</button></div></form>
+<div class="result" id="out1" aria-live="polite"><div class="placeholder">O resultado da apuração será exibido aqui.</div></div>
+<details><summary>Como o cálculo funciona</summary><p class="small" style="margin-top:10px">Dias até o benefício: diferença entre DIB e demissão (mínimo zero). Dias em benefício: contagem inclusiva entre a data aplicável e a DCB, conforme a fórmula original. Saldo: 30 × parcelas no sistema − dias em benefício. A seleção das parcelas segue a matriz da aba Plan2, inclusive suas regras específicas de limite.</p></details>
+</div></section>
+</div>
+<div class="footer"><p><strong>Base:</strong> DIAS ENTRE DATAS1.xlsx — abas Plan1 e Plan2.</p><p><strong>Desenvolvedor da planilha de referência:</strong> Eduardo Garcia Shimabukuro.</p><p><strong>Data de criação do arquivo original:</strong> 24/07/2012 (conforme metadados da planilha).</p><p>Versão experimental para conferência. Atenção especial ao analisar combinações que envolvam 6 ou 7 parcelas. Não utilizar isoladamente para decidir requerimentos. Nenhum dado é enviado à internet.</p></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const day=86400000;
+const ranges=[[29,'Até 29','Sem direito (0)'],[44,'30 a 44','1 parcela'],[74,'45 a 74','2 parcelas'],[104,'75 a 104','3 parcelas'],[134,'105 a 134','4 parcelas'],[164,'135 a 164','5 parcelas'],[194,'165 a 194','6 parcelas'],[224,'195 a 224','7 parcelas'],[Infinity,'225 ou mais','Todas']];
+function band(d){return ranges.findIndex(r=>d<=r[0]);}
+function count(d){return Math.min(7,band(d));}
+function matrix(n,saldo,antes){
+ const get=k=>Object.hasOwn(cells,k)?cells[k]():0;
+ const cells={
+"B3":()=>((saldo<=29)?" ":((saldo<=44)?"1ª":"")),
+"B4":()=>((saldo<=14)?" ":((saldo<=44)?"2ª":((saldo<=74)?"1ª 2ª":""))),
+"C4":()=>((saldo<=44)?" ":((saldo<=74)?"2ª":" ")),
+"B5":()=>((saldo<=14)?" ":((saldo<=44)?"3ª":((saldo<=74)?"2ª 3ª":((saldo<=104)?"1ª 2ª 3ª":"")))),
+"C5":()=>((saldo<=44)?" ":((saldo<=74)?"3ª":((saldo<=104)?"2ª 3ª":""))),
+"D5":()=>((saldo<=74)?" ":((saldo<=104)?"3ª":"")),
+"B6":()=>((saldo<=14)?" ":((saldo<=44)?"4ª":((saldo<=74)?"3ª 4ª":((saldo<=104)?"2ª 3ª 4ª":((saldo<=134)?"1ª 2ª 3ª 4ª":""))))),
+"C6":()=>((saldo<=44)?" ":((saldo<=74)?"4ª":((saldo<=104)?"3ª 4ª":((saldo<=134)?"2ª 3ª 4ª":"")))),
+"D6":()=>((saldo<=74)?" ":((saldo<=104)?"4ª":((saldo<=134)?"3ª 4ª":""))),
+"E6":()=>((saldo<=104)?"":((saldo<=134)?"4ª":"")),
+"B7":()=>((saldo<=14)?" ":((saldo<=44)?"5ª":((saldo<=74)?"4ª 5ª":((saldo<=104)?"3ª 4ª 5ª":((saldo<=134)?"2ª 3ª 4ª 5ª":((saldo<=164)?"1ª 2ª 3ª 4ª 5ª":"")))))),
+"C7":()=>((saldo<=44)?" ":((saldo<=74)?"5ª":((saldo<=104)?"4ª 5ª":((saldo<=134)?"3ª 4ª 5ª":((saldo<=164)?"2ª 3ª 4ª 5ª":""))))),
+"D7":()=>((saldo<=74)?" ":((saldo<=104)?"5ª":((saldo<=134)?"4ª 5ª":((saldo<=164)?"3ª 4ª 5ª":"")))),
+"E7":()=>((saldo<=104)?"":((saldo<=134)?"5ª":((saldo<=164)?"4ª 5ª":""))),
+"F7":()=>((saldo<=134)?"":((saldo<=164)?"5ª":"")),
+"B8":()=>((saldo<=14)?" ":((saldo<=44)?"6ª":((saldo<=74)?"5ª 6ª":((saldo<=104)?"4ª 5ª 6ª":((saldo<=134)?"3ª 4ª 5ª 6ª":((saldo<=164)?"2ª 3ª 4ª 5ª 6ª":((saldo<=194)?"1ª 2ª 3ª 4ª 5ª 6ª":""))))))),
+"C8":()=>((saldo<=44)?" ":((saldo<=74)?"6ª":((saldo<=104)?"5ª 6ª":((saldo<=134)?"4ª 5ª 6ª":((saldo<=164)?"3ª 4ª 5ª 6ª":((saldo<=194)?"2ª 3ª 4ª 5ª 6ª":"")))))),
+"D8":()=>((saldo<=74)?"":((saldo<=104)?"6ª":((saldo<=134)?"5ª 6ª":((saldo<=164)?"4ª 5ª 6ª":((saldo<=194)?"3ª 4ª 5ª 6ª":""))))),
+"E8":()=>((saldo<=104)?"":((saldo<=134)?"6ª":((saldo<=164)?"5ª 6ª":((saldo<=194)?"4ª 5ª 6ª":"")))),
+"F8":()=>((saldo<=134)?"":((saldo<=164)?"6ª":((saldo<=194)?"5ª 6ª":""))),
+"G8":()=>((saldo<=134)?"":((saldo<=164)?"6ª":"")),
+"B9":()=>((saldo<=14)?" ":((saldo<=44)?"7ª":((saldo<=74)?"6ª 7ª":((saldo<=104)?"5ª 6ª 7ª":((saldo<=134)?"4ª 5ª 6ª 7ª":((saldo<=164)?"3ª 4ª 5ª 6ª 7ª":((saldo<=194)?"2ª 3ª 4ª 5ª 6ª 7ª":((saldo<=224)?"1ª 2ª 3ª 4ª 5ª 6ª 7ª":"")))))))),
+"C9":()=>((saldo<=44)?" ":((saldo<=74)?"7ª":((saldo<=104)?"6ª 7ª":((saldo<=134)?"5ª 6ª 7ª":((saldo<=164)?"4ª 5ª 6ª 7ª":((saldo<=194)?"3ª 4ª 5ª 6ª 7ª":((saldo<=224)?"2ª 3ª 4ª 5ª 6ª 7ª":""))))))),
+"D9":()=>((saldo<=74)?"":((saldo<=104)?"7ª":((saldo<=134)?"6ª 7ª":((saldo<=164)?"5ª 6ª 7ª":((saldo<=194)?"4ª 5ª 6ª 7ª":((saldo<=224)?"3ª 4ª 5ª 6ª 7ª":"")))))),
+"E9":()=>((saldo<=104)?"":((saldo<=134)?"7ª":((saldo<=164)?"6ª 7ª":((saldo<=194)?"5ª 6ª 7ª":((saldo<=224)?"4ª 5ª 6ª 7ª":""))))),
+"F9":()=>((saldo<=134)?"":((saldo<=164)?"7ª":((saldo<=194)?"6ª 7ª":((saldo<=224)?"5ª 6ª 7ª":"")))),
+"G9":()=>((saldo<=134)?"":((saldo<=164)?"7ª":((saldo<=194)?"6ª 7ª":""))),
+"H9":()=>((saldo<=164)?"":((saldo<=194)?"7ª":false)),
+"B11":()=>((saldo<=14)?"-":(((saldo<=44)&&(n===1))?get("B3"):(((saldo<=74)&&(n===2))?get("B4"):(((saldo<=104)&&(n===3))?get("B5"):(((saldo<=134)&&(n===4))?get("B6"):(((saldo<=164)&&(n===5))?get("B7"):(((saldo<=194)&&(n===6))?get("B8"):get("B12")))))))),
+"C11":()=>((saldo<=29)?"":(((saldo<=44)&&(n===1))?get("C3"):(((saldo<=74)&&(n===2))?get("C4"):(((saldo<=104)&&(n===3))?get("C5"):(((saldo<=134)&&(n===4))?get("C6"):(((saldo<=164)&&(n===5))?get("C7"):(((saldo<=194)&&(n===6))?get("C8"):get("C12")))))))),
+"D11":()=>((saldo<=29)?"":(((saldo<=44)&&(n===1))?get("D3"):(((saldo<=74)&&(n===2))?get("D4"):(((saldo<=104)&&(n===3))?get("D5"):(((saldo<=134)&&(n===4))?get("D6"):(((saldo<=164)&&(n===5))?get("D7"):(((saldo<=1944)&&(n===6))?get("D8"):get("D12")))))))),
+"E11":()=>((saldo<=29)?"":(((saldo<=44)&&(n===1))?get("E3"):(((saldo<=74)&&(n===2))?get("E4"):(((saldo<=104)&&(n===3))?get("E5"):(((saldo<=134)&&(n===4))?get("E6"):(((saldo<=164)&&(n===5))?get("E7"):(((saldo<=194)&&(n===6))?get("E8"):get("E12")))))))),
+"F11":()=>((saldo<=29)?"":(((saldo<=44)&&(n===1))?get("F3"):(((saldo<=74)&&(n===2))?get("F4"):(((saldo<=104)&&(n===3))?get("F5"):(((saldo<=134)&&(n===4))?get("F6"):(((saldo<=164)&&(n===5))?get("F7"):(((saldo<=194)&&(n===6))?get("F8"):get("F12")))))))),
+"G11":()=>((saldo<=29)?"":(((saldo<=44)&&(n===1))?get("G3"):(((saldo<=74)&&(n===2))?get("G4"):(((saldo<=104)&&(n===3))?get("G5"):(((saldo<=134)&&(n===4))?get("G6"):(((saldo<=164)&&(n===5))?get("G7"):(((saldo<=194)&&(n===6))?get("G8"):get("G12")))))))),
+"H11":()=>((saldo<=29)?"":(((saldo<=44)&&(n===1))?get("H3"):(((saldo<=74)&&(n===2))?get("H4"):(((saldo<=104)&&(n===3))?get("H5"):(((saldo<=134)&&(n===4))?get("H6"):(((saldo<=164)&&(n===5))?get("H7"):(((saldo<=194)&&(n===6))?get("H8"):get("H12")))))))),
+"I11":()=>((saldo<=29)?"":(((saldo<=44)&&(n===1))?get("I3"):(((saldo<=74)&&(n===2))?get("I4"):(((saldo<=104)&&(n===3))?get("I5"):(((saldo<=134)&&(n===4))?get("I6"):(((saldo<=164)&&(n===5))?get("I7"):(((saldo<=194)&&(n===6))?get("I8"):get("I12")))))))),
+"B12":()=>(((saldo<=224)&&(n===7))?get("B9"):"erro0"),
+"C12":()=>(((saldo<=224)&&(n===7))?get("C9"):"erro1"),
+"D12":()=>(((saldo<=224)&&(n===7))?get("D9"):"erro2"),
+"E12":()=>(((saldo<=224)&&(n===7))?get("E9"):"erro3"),
+"F12":()=>(((saldo<=224)&&(n===7))?get("F9"):"erro4"),
+"G12":()=>(((saldo<=224)&&(n===7))?get("G9"):"erro5"),
+"H12":()=>(((saldo<=224)&&(n===7))?get("H9"):"erro6"),
+"I12":()=>(((saldo<=224)&&(n===7))?get("I9"):"erro7"),
+"C13":()=>((antes<=29)?"":"1ª"),
+"D13":()=>((antes<=29)?" ":((antes<=44)?"1ª":"1ª 2ª")),
+"E13":()=>((antes<=29)?" ":((antes<=44)?"1ª":((antes<=74)?"1ª 2ª":"1ª 2ª 3ª"))),
+"F13":()=>((antes<=29)?" ":((antes<=44)?"1ª":((antes<=74)?"1ª 2ª":((antes<=104)?"1ª 2ª 3ª":"1ª 2ª 3ª 4ª")))),
+"G13":()=>((antes<=29)?" ":((antes<=44)?"1ª":((antes<=74)?"1ª 2ª":((antes<=104)?"1ª 2ª 3ª":((antes<=134)?"1ª 2ª 3ª 4ª":"1ª 2ª 3ª 4ª 5ª"))))),
+"H13":()=>((antes<=29)?" ":((antes<=44)?"1ª":((antes<=74)?"1ª 2ª":((antes<=104)?"1ª 2ª 3ª":((antes<=134)?"1ª 2ª 3ª 4ª":((antes<=164)?"1ª 2ª 3ª 4ª 5ª":"1ª 2ª 3ª 4ª 5ª 6ª")))))),
+"I13":()=>((antes<=29)?" ":((antes<=44)?"1ª":((antes<=74)?"1ª 2ª":((antes<=104)?"1ª 2ª 3ª":((antes<=134)?"1ª 2ª 3ª 4ª":((antes<=164)?"1ª 2ª 3ª 4ª 5ª":((antes<=194)?"1ª 2ª 3ª 4ª 5ª 6ª":"1ª 2ª 3ª 4ª 5ª 6ª 7ª"))))))) };
+ const first=antes<=29?'':get(String.fromCharCode(66+n)+'13');
+ const col=band(antes);
+ const last=col>7?'':get(String.fromCharCode(66+col)+'11');
+ return {first,last};
+}
+function calculate1(dem,dib,dcb,n){
+ const benefit=dem+30*n<dib?0:dcb-Math.max(dem,dib)+1;
+ const before=Math.max(0,dib-dem);const balance=30*n-benefit;
+ const {first,last}=matrix(n,balance,before);
+ const parse=v=>Array.from(String(v).matchAll(/(\d+)ª/g),m=>Number(m[1]));
+ const prior=parse(first),later=parse(last),parcels=[...new Set([...prior,...later])].filter(x=>x>=1&&x<=n).sort((a,b)=>a-b);
+ return {benefit,before,balance,prior,later,parcels,rawLast:last,rawFirst:first};
+}
+function date(id){return Date.parse($(id).value+'T00:00:00Z')/day;}
+function list(a){return a.length?a.map(x=>x+'ª').join(', '):'Nenhuma';}
+function err(id,msg){$(id).innerHTML='<div class="error" role="alert">'+msg+'</div>';}
+function metric(label,value){return `<div class="metric"><span>${label}</span><strong>${value}</strong></div>`;}
+function render1(){
+ const dem=date('dem1'),dib=date('dib'),dcb=date('dcb'),n=Number($('n').value);
+ if(![dem,dib,dcb,n].every(Number.isFinite)||!Number.isInteger(n)||n<1||n>7)return err('out1','Preencha todos os campos corretamente.');
+ if(dcb<dib)return err('out1','A DCB não pode ser anterior à DIB.');
+ if(dcb<dem)return err('out1','A DCB é anterior à demissão. Esta situação não é coberta pelo cálculo original de forma consistente.');
+ const r=calculate1(dem,dib,dcb,n);const issue=typeof r.rawLast!=='string'||/^erro/.test(String(r.rawLast));
+ const slots=Array.from({length:n},(_,i)=>`<span class="parcela ${r.parcels.includes(i+1)?'yes':''}" aria-label="${i+1}ª parcela: ${r.parcels.includes(i+1)?'indicada':'não indicada'}">${i+1}ª</span>`).join('');
+ $('out1').innerHTML=`<div class="metrics">${metric('Dias em benefício',r.benefit)}${metric('Dias até o benefício',r.before)}${metric('Saldo de dias',r.balance<=0?'—':r.balance)}</div><div class="result-label">Parcelas indicadas pela planilha</div><div class="parcelas">${slots}</div><div class="legend"><span><i></i>Indicada</span><span><i class="no"></i>Não indicada</span></div><div class="summary">${r.parcels.length?r.parcels.length+' de '+n+' parcelas indicadas':'Nenhuma parcela indicada'}</div><div class="detail">Antes do benefício: <strong>${list(r.prior)}</strong><br>Seleção complementar da matriz: <strong>${list(r.later)}</strong><br>Saldo calculado: ${r.balance} dia(s).</div>${issue?'<div class="warn">A matriz original devolveu um valor vazio, zero, falso ou erro na seleção complementar. Confira o caso manualmente; a ausência de indicação não equivale a indeferimento.</div>':''}${n>=6?'<div class="warn">A matriz original possui possíveis inconsistências para parcelas adicionais. Resultado sujeito a conferência manual.</div>':''}`;
+}
+function drawRanges(active=-1){$('ranges').innerHTML=ranges.map((r,i)=>`<tr class="${i===active?'active':''}"><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');}
+function render2(){const dem=date('dem2'),reemp=date('reemp');drawRanges();if(![dem,reemp].every(Number.isFinite))return err('out2','Preencha as duas datas.');const d=reemp-dem;if(d<0)return err('out2','A data do reemprego não pode ser anterior à demissão.');const b=band(d);drawRanges(b);$('out2').innerHTML=`<div class="metric"><span style="min-height:0">Dias em desemprego</span><strong>${d}</strong></div><div class="result-label">Quantidade de parcelas pela tabela</div><div class="big">${ranges[b][2]}</div><div class="detail">Faixa de referência: ${ranges[b][1]} dias.</div>`;}
+$('form1').addEventListener('submit',e=>{e.preventDefault();render1();});$('form2').addEventListener('submit',e=>{e.preventDefault();render2();});
+for(const i of [1,2]){$('form'+i).addEventListener('reset',()=>{$('out'+i).innerHTML='<div class="placeholder">O resultado do cálculo será exibido aqui.</div>';if(i===2)drawRanges();});$('form'+i).addEventListener('input',()=>{$('out'+i).innerHTML='<div class="placeholder">Clique em Calcular parcelas para atualizar o resultado.</div>';if(i===2)drawRanges();});}
+// Bases de exemplos fictícios para testar as duas calculadoras.
+const examples1 = [
+ {dem1:'2023-10-02',dib:'2024-01-10',dcb:'2024-02-23',n:'5'},
+ {dem1:'2026-01-05',dib:'2026-01-20',dcb:'2026-02-05',n:'1'},
+ {dem1:'2026-02-01',dib:'2026-02-15',dcb:'2026-03-02',n:'2'},
+ {dem1:'2026-03-02',dib:'2026-04-01',dcb:'2026-04-25',n:'3'},
+ {dem1:'2026-04-06',dib:'2026-05-21',dcb:'2026-06-19',n:'4'},
+ {dem1:'2026-01-12',dib:'2026-01-26',dcb:'2026-06-15',n:'5'},
+ {dem1:'2026-02-02',dib:'2026-04-20',dcb:'2026-05-20',n:'5'},
+ {dem1:'2026-01-05',dib:'2026-04-20',dcb:'2026-05-19',n:'6'},
+ {dem1:'2026-03-02',dib:'2026-05-25',dcb:'2026-07-08',n:'7'},
+ {dem1:'2026-01-05',dib:'2026-06-15',dcb:'2026-07-15',n:'7'}
+];
+const examples2 = [
+ {dem2:'2026-01-05',reemp:'2026-01-25'},
+ {dem2:'2026-02-02',reemp:'2026-03-04'},
+ {dem2:'2026-03-02',reemp:'2026-04-15'},
+ {dem2:'2026-04-01',reemp:'2026-05-16'},
+ {dem2:'2026-01-12',reemp:'2026-03-28'},
+ {dem2:'2026-02-02',reemp:'2026-05-18'},
+ {dem2:'2026-03-02',reemp:'2026-07-15'},
+ {dem2:'2026-01-05',reemp:'2026-06-19'},
+ {dem2:'2026-02-02',reemp:'2026-08-16'},
+ {dem2:'2026-01-05',reemp:'2026-08-18'}
+];
+// Cada calculadora mantém seu próprio sorteio. Embaralha os 10 casos
+// a cada ciclo, evitando repetições consecutivas inclusive entre ciclos.
+function examplePicker(examples){
+ let remaining=[],last=-1;
+ return ()=>{
+  if(!remaining.length){
+   remaining=examples.map((_,i)=>i);
+   for(let i=remaining.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [remaining[i],remaining[j]]=[remaining[j],remaining[i]];
+   }
+   if(remaining.length>1&&remaining[remaining.length-1]===last){
+    const j=Math.floor(Math.random()*(remaining.length-1));
+    [remaining[j],remaining[remaining.length-1]]=[remaining[remaining.length-1],remaining[j]];
+   }
+  }
+  last=remaining.pop();
+  return examples[last];
+ };
+}
+const pick1=examplePicker(examples1),pick2=examplePicker(examples2);
+function fillExample(example,render){
+ for(const [id,value] of Object.entries(example))$(id).value=value;
+ render();
+}
+$('example').addEventListener('click',()=>fillExample(pick1(),render1));
+$('example2').addEventListener('click',()=>fillExample(pick2(),render2));
+drawRanges();
+</script></body></html>
