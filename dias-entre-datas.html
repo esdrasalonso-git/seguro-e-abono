@@ -14,7 +14,7 @@ header p{color:#ffffff;margin:0;font-size:16px;font-weight:400}
 main{padding:28px 32px 40px}
 .back-home{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:14px;font-weight:600;text-decoration:none;margin-bottom:18px}
 .back-home:hover{text-decoration:underline}
-.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:23px;color:var(--muted);font-size:14px}
+.intro{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-bottom:23px;color:var(--muted);font-size:14px}
 .tag{white-space:nowrap;font-size:12px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start}
 .card{background:var(--white);border:1px solid #e5e5e5;border-radius:2px;box-shadow:0 2px 5px #00000012;min-width:0;overflow:hidden}
@@ -69,7 +69,7 @@ th{font-size:13px;font-weight:600;color:var(--blue-dark);background:#eee}tr.acti
 <header><div class="wrap"><h1>Seguro-Desemprego - Dias entre datas</h1><p>Cálculo de dias e parcelas</p></div></header>
 <main>
 <a class="back-home" href="index.html">← Voltar à central de ferramentas</a>
-<div class="intro"><span>Informe as datas e calcule as parcelas conforme a lógica da planilha de referência.</span><span class="tag">Versão 1.4</span></div>
+<div class="intro"><span class="tag">Versão 1.4</span></div>
 <div class="grid">
 <section class="card"><div class="head"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-11 0v2h4v-2"/></svg></span><div><h2>Demissão e reemprego</h2><p>Quantidade de parcelas pelo tempo de desemprego.</p></div></div><div class="content">
 <form id="form2"><div class="fields"><div><label for="dem2">Data da demissão</label><input id="dem2" type="date" required></div><div><label for="reemp">Data do reemprego</label><input id="reemp" type="date" required></div></div><div class="actions"><button class="primary" type="submit">Calcular parcelas</button><button class="secondary" type="reset">Limpar</button><button class="link" type="button" id="example2">Testar exemplo</button></div></form>
@@ -83,7 +83,7 @@ th{font-size:13px;font-weight:600;color:var(--blue-dark);background:#eee}tr.acti
 <details><summary>Como o cálculo funciona</summary><p class="small" style="margin-top:10px">Dias até o benefício: diferença entre DIB e demissão (mínimo zero). Dias em benefício: contagem inclusiva entre a data aplicável e a DCB, conforme a fórmula original. Saldo: 30 × parcelas no sistema − dias em benefício. A seleção das parcelas segue a matriz da aba Plan2, inclusive suas regras específicas de limite.</p></details>
 </div></section>
 </div>
-<div class="footer"><p>Versão experimental para conferência. Atenção especial ao analisar combinações que envolvam 6 ou 7 parcelas. Não utilizar isoladamente para decidir requerimentos. Nenhum dado é enviado à internet.</p></div>
+<div class="footer"><p>Atenção especial ao analisar combinações que envolvam 6 ou 7 parcelas. Não utilizar isoladamente para decidir requerimentos. Nenhum dado é enviado à internet.</p></div>
 </main>
 <script>
 'use strict';
@@ -189,19 +189,8 @@ const examples1 = [
  {dem1:'2026-03-02',dib:'2026-05-25',dcb:'2026-07-08',n:'7'},
  {dem1:'2026-01-05',dib:'2026-06-15',dcb:'2026-07-15',n:'7'}
 ];
-const examples2 = [
- {dem2:'2026-01-05',reemp:'2026-01-25'},
- {dem2:'2026-02-02',reemp:'2026-03-04'},
- {dem2:'2026-03-02',reemp:'2026-04-15'},
- {dem2:'2026-04-01',reemp:'2026-05-16'},
- {dem2:'2026-01-12',reemp:'2026-03-28'},
- {dem2:'2026-02-02',reemp:'2026-05-18'},
- {dem2:'2026-03-02',reemp:'2026-07-15'},
- {dem2:'2026-01-05',reemp:'2026-06-19'},
- {dem2:'2026-02-02',reemp:'2026-08-16'},
- {dem2:'2026-01-05',reemp:'2026-08-18'}
-];
-// Cada calculadora mantém seu próprio sorteio. Embaralha os 10 casos
+const example2 = {dem2:'2026-06-08',reemp:'2026-10-07'};
+// A calculadora de benefício previdenciário mantém o sorteio. Embaralha os 10 casos
 // a cada ciclo, evitando repetições consecutivas inclusive entre ciclos.
 function examplePicker(examples){
  let remaining=[],last=-1;
@@ -221,12 +210,12 @@ function examplePicker(examples){
   return examples[last];
  };
 }
-const pick1=examplePicker(examples1),pick2=examplePicker(examples2);
+const pick1=examplePicker(examples1);
 function fillExample(example,render){
  for(const [id,value] of Object.entries(example))$(id).value=value;
  render();
 }
 $('example').addEventListener('click',()=>fillExample(pick1(),render1));
-$('example2').addEventListener('click',()=>fillExample(pick2(),render2));
+$('example2').addEventListener('click',()=>fillExample(example2,render2));
 drawRanges();
 </script></body></html>
