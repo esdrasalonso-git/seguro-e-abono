@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Abono Salarial - Folhas e rubricas</title><style>
-:root{color-scheme:light;--primary:#18181b;--primary-hover:#3f3f46;--heading:#3f3f46;--ink:#242424;--muted:#646464;--line:#dedee1;--bg:#f4f4f5;--white:#fff;--green:#176248}
+:root{color-scheme:light;--primary:#18181b;--primary-hover:#3f3f46;--heading:#3f3f46;--ink:#242424;--muted:#646464;--line:#dedee1;--bg:#f4f4f5;--white:#fff;--green:#176248;--extractor:#71717a;--extractor-hover:#52525b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Rawline","Raleway","Segoe UI",Arial,sans-serif}
 header{background:var(--primary);color:var(--white);border-bottom:1px solid var(--primary-hover);border-top:5px solid var(--primary);padding:29px 32px 27px}
@@ -81,7 +81,7 @@ th{font-size:13px;font-weight:600;color:var(--primary-hover);background:#eee}tr.
 
 .paste-area{width:100%;min-height:96px;resize:vertical;border:2px dashed #a1a1aa;border-radius:4px;padding:14px;font:inherit;color:var(--ink);background:#fafafa}.paste-area:focus{outline:2px solid var(--primary);outline-offset:2px}.paste-area::placeholder{color:var(--muted)}.import-status{font-size:13px;margin-top:13px}.import-status:empty{display:none}.import-block{margin-top:18px}.import-block h3{font-size:15px;color:var(--primary-hover);margin:0}.table-scroll{overflow-x:auto} .table-scroll th,.table-scroll td{white-space:normal;overflow-wrap:anywhere;min-width:75px}.table-scroll td.money,.table-scroll th.money{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.raw-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;font:12px/1.5 monospace;background:var(--bg);padding:10px}.import-card .help{max-width:850px}.import-status.good{color:var(--green)}.import-status.bad{color:#992e2b}.import-status.note{color:#80531a}
 @media print{.paste-area,.import-card .help,#rawDetails,#importStatus{display:none}}
-.bookmarklet{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:white;text-decoration:none;border-radius:24px;padding:9px 18px;font-weight:600;font-size:14px;cursor:grab;min-height:40px}.bookmarklet:hover{background:var(--primary-hover)}.bookmarklet:active{cursor:grabbing}.setup{border:1px solid var(--line);padding:14px 16px;border-radius:4px;background:#fafafa}.setup p{margin:0 0 9px}.setup .help{margin:9px 0 0}.file-action{display:inline-flex;align-items:center;border:1px solid var(--primary);border-radius:24px;padding:9px 18px;color:var(--primary);cursor:pointer;font-weight:600;font-size:14px;margin:0}.file-action:hover{background:#eeeef0}.table-scroll th,.table-scroll td{white-space:nowrap;overflow-wrap:normal;min-width:0;padding:6px 8px}.table-scroll td:nth-child(4){white-space:normal;min-width:150px}.table-scroll table{width:max-content;min-width:100%;font-size:12px}.table-scroll th{font-size:12px}
+.bookmarklet{display:inline-flex;align-items:center;gap:8px;background:var(--extractor);color:white;text-decoration:none;border-radius:24px;padding:9px 18px;font-weight:600;font-size:14px;cursor:grab;min-height:40px;box-shadow:0 2px 0 rgba(0,0,0,.08)}.bookmarklet:hover{background:var(--extractor-hover)}.bookmarklet:active{cursor:grabbing}.setup{border:1px solid var(--line);padding:14px 16px;border-radius:4px;background:#fafafa}.setup p{margin:0 0 9px}.setup .help{margin:9px 0 0}.file-action{display:inline-flex;align-items:center;border:1px solid var(--primary);border-radius:24px;padding:9px 18px;color:var(--primary);cursor:pointer;font-weight:600;font-size:14px;margin:0}.file-action:hover{background:#eeeef0}.table-scroll th,.table-scroll td{white-space:nowrap;overflow-wrap:normal;min-width:0;padding:6px 8px}.table-scroll td:nth-child(4){white-space:normal;min-width:150px}.table-scroll table{width:max-content;min-width:100%;font-size:12px}.table-scroll th{font-size:12px}
 .extractor-ready{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;color:var(--muted);font-size:13px}.extractor-ready button{min-height:30px;padding:4px 0;text-decoration:underline}@media print{.setup,.file-action,.extractor-ready{display:none}}
 
 /* Ordenação exclusivamente visual, independente para cada relação. */
@@ -160,11 +160,15 @@ main{max-width:1440px}.import-card{max-width:none}.table-scroll{overflow:visible
 @media screen and (min-width:601px){.table-scroll table:has(.rubric-sim-toggle:checked) th.simulation-cell{width:14%}}
 @media screen and (max-width:600px){.table-scroll thead th.simulation-cell{width:auto}.table-scroll tbody td.simulation-cell{display:flex;align-items:center;gap:8px;text-align:left}.table-scroll tbody td.simulation-cell:before{display:inline;font-weight:400}.table-scroll .simulation-toggle,.table-scroll .simulation-cell .rubric-simulation{margin:0}.table-scroll .simulation-cell .rubric-simulation{max-width:112px}}
 
+
+/* Destaque exclusivo do extrator. */
+#bookmarklet{background-color:var(--extractor)!important;color:#fff!important}
+#bookmarklet:hover{background-color:var(--extractor-hover)!important}
 </style></head><body>
 <header><div class="wrap"><h1>Abono Salarial - Folhas e rubricas</h1><p>Acesso às folhas de pagamento no eSocial</p></div></header>
 <main>
 <a class="back-home" href="index.html">← Voltar à central de ferramentas</a>
-<div class="intro"><span class="tag" id="toolVersion" data-version="0.37"></span></div>
+<div class="intro"><span class="tag" id="toolVersion" data-version="0.41"></span></div>
 <details class="guide-card" id="gettingStarted" open>
 <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Antes de começar</span><svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <div class="guide-content">
@@ -209,7 +213,7 @@ main{max-width:1440px}.import-card{max-width:none}.table-scroll{overflow:visible
 <div id="setupReady" class="extractor-ready hidden"><span>Extrator já configurado</span><button type="button" class="link" id="reconfigureBookmark">Clique caso queira baixar novamente o extrator</button></div><div class="setup" id="bookmarkSetup"><p><strong>Configuração do favorito (uma vez por versão)</strong></p><p class="small">Se a barra de favoritos estiver oculta, pressione <strong>Ctrl + Shift + B</strong>.</p><p class="drag-instruction">Clique e arraste este botão para a barra de favoritos.</p><a id="bookmarklet" class="bookmarklet" draggable="true" href="#">Extrair rubricas</a>
 <figure class="bookmark-guide">
 <svg viewBox="0 0 560 154" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bookmarkGuideTitle bookmarkGuideDesc">
-<title id="bookmarkGuideTitle">Como adicionar Extrair rubricas à barra de favoritos</title><desc id="bookmarkGuideDesc">Ilustração de um navegador com a barra de favoritos logo abaixo do endereço. Uma seta azul mostra o movimento de arrastar o botão Extrair rubricas até essa barra.</desc>
+<title id="bookmarkGuideTitle">Como adicionar Extrair rubricas à barra de favoritos</title><desc id="bookmarkGuideDesc">Ilustração de um navegador com a barra de favoritos logo abaixo do endereço. Uma seta mostra o movimento de arrastar o botão Extrair rubricas até essa barra.</desc>
 <defs><marker id="bookmarkArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#18181b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <rect x="1" y="1" width="558" height="152" rx="7" fill="#fff" stroke="#d4d4d8"/>
 <path d="M2 8 Q2 2 8 2 H552 Q558 2 558 8 V24 H2Z" fill="#e4e4e7"/>
@@ -223,14 +227,14 @@ main{max-width:1440px}.import-card{max-width:none}.table-scroll{overflow:visible
 <path d="M2 51H558M2 82H558" stroke="#d4d4d8"/>
 <path d="M15 59h9v14l-4.5-3-4.5 3z" fill="none" stroke="#646464" stroke-width="1.3"/>
 <text x="30" y="70" font-size="11" fill="#52525b">eSocial</text>
-<rect x="95" y="55" width="139" height="23" rx="4" fill="#fff" stroke="#18181b" stroke-width="1.5" stroke-dasharray="4 2"/>
-<path d="M104 60h8v12l-4-3-4 3z" fill="none" stroke="#18181b" stroke-width="1.3"/>
-<text x="119" y="70" font-size="11" font-weight="600" fill="#18181b">Extrair rubricas</text>
+<rect x="95" y="55" width="139" height="23" rx="4" fill="#71717a" stroke="#71717a" stroke-width="1.5" stroke-dasharray="4 2"/>
+<path d="M104 60h8v12l-4-3-4 3z" fill="none" stroke="#ffffff" stroke-width="1.3"/>
+<text x="119" y="70" font-size="11" font-weight="600" fill="#ffffff">Extrair rubricas</text>
 <text x="545" y="70" font-size="11" text-anchor="end" fill="#52525b">Barra de favoritos</text>
-<rect x="31" y="111" width="145" height="29" rx="14.5" fill="#18181b"/>
+<rect x="31" y="111" width="145" height="29" rx="14.5" fill="#71717a"/>
 <text x="103.5" y="129" font-size="11.5" font-weight="600" text-anchor="middle" fill="#fff">Extrair rubricas</text>
 <path d="M179 124 C250 119 251 95 194 80" fill="none" stroke="#18181b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#bookmarkArrow)"/>
-<text x="265" y="116" font-size="12" font-weight="600" fill="#18181b">Arraste até a barra</text>
+<text x="265" y="116" font-size="12" font-weight="600" fill="#71717a">Arraste até a barra</text>
 </svg>
 <figcaption>Ilustração: o favorito ficará disponível na barra do navegador.</figcaption></figure><p class="help">Com a folha de pagamento aberta no eSocial, clique no favorito <strong>Extrair rubricas</strong>. Se a folha tiver sido aberta diretamente no eSocial, o resultado será exibido em uma nova aba desta ferramenta.</p></div>
 <div id="importStatus" class="import-status" role="status" aria-live="polite"></div>
@@ -407,8 +411,10 @@ function extractor(expectedOrigin,toolVersion,toolUrl){
   const official='https://www.esocial.gov.br';
   const u=new URL(location.href);
   if(u.origin!==official||!/^\/portal\/FolhaPagamento\/Remuneracao(?:RPPS)?Completo\/?$/i.test(u.pathname)){alert('Abra os detalhes de uma folha de pagamento no eSocial e clique novamente no extrator.');return;}
-  const cpf=u.searchParams.get('cpf')||'', competencia=u.searchParams.get('competencia')||'';
-  if(!/^\d{11}$/.test(cpf)||!/^\d{4}(0[1-9]|1[0-2])$/.test(competencia)){alert('Não foi possível identificar CPF e competência no endereço da folha.');return;}
+  const cpfUrl=u.searchParams.get('cpf')||'', competencia=u.searchParams.get('competencia')||'';
+  if(!/^\d{1,11}$/.test(cpfUrl)||!/^\d{4}(0[1-9]|1[0-2])$/.test(competencia)){alert('Não foi possível identificar CPF e competência no endereço da folha.');return;}
+  // O eSocial pode omitir zeros à esquerda do CPF na URL.
+  const cpf=cpfUrl.padStart(11,'0');
   const regime=/RPPS/i.test(u.pathname)?'RPPS':'RGPS';
   const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
   const tables=[];let blockedFrames=0;
@@ -434,10 +440,12 @@ function extractor(expectedOrigin,toolVersion,toolUrl){
         const cpfLine=lines[i].match(/^CPF\s*:?\s*(.*)$/i);if(!cpfLine)continue;
         let j=i+1;let raw=cpfLine[1];if(!raw&&j<lines.length)raw=lines[j++];
         const digits=raw.replace(/[.\-\s]/g,'');
-        if(!/^[\d*]{11}$/.test(digits)||!/[0-9]/.test(digits)||[...digits].some((c,k)=>c!=='*'&&c!==cpf[k]))continue;
+        if(!/^[\d*]{11}$/.test(digits)||!/[0-9]/.test(digits))continue;
         const period=lines.slice(j).join(' ').match(/^per[ií]odo\s+de\s+compet[eê]ncia\s*:?\s*(0[1-9]|1[0-2])\s*\/\s*(\d{4})(?:\s|$)/i);
         if(!period||period[2]+period[1]!==competencia)continue;
-        takeName(lines[i-1],cardNamesFound);takeCpf(raw);
+        takeCpf(raw);
+        if([...digits].some((c,k)=>c!=='*'&&c!==cpf[k]))continue;
+        takeName(lines[i-1],cardNamesFound);
       }
     }
     // Rótulos explícitos, inclusive pares valor/rótulo em cartões do eSocial.
