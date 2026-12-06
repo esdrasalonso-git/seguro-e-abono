@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Abono Salarial - Folhas e rubricas</title><style>
+:root{color-scheme:light;--primary:#18181b;--primary-hover:#3f3f46;--heading:#3f3f46;--ink:#242424;--muted:#646464;--line:#dedee1;--bg:#f4f4f5;--white:#fff;--green:#176248}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Rawline","Raleway","Segoe UI",Arial,sans-serif}
+header{background:var(--primary);color:var(--white);border-bottom:1px solid var(--primary-hover);border-top:5px solid var(--primary);padding:29px 32px 27px}
+header .wrap,main{max-width:1160px;margin:auto}
+h1{font-size:clamp(25px,3.5vw,34px);font-weight:600;line-height:1.25;letter-spacing:-.45px;margin:0 0 6px}
+header p{color:#ffffff;margin:0;font-size:16px;font-weight:400}
+main{padding:28px 32px 40px}
+.back-home{display:inline-flex;align-items:center;gap:8px;color:var(--primary);font-size:14px;font-weight:600;text-decoration:none;margin-bottom:18px}
+.back-home:hover{text-decoration:underline}
+.intro{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-bottom:23px;color:var(--muted);font-size:14px}
+.tag{white-space:nowrap;font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start}
+.card{background:var(--white);border:1px solid #e4e4e7;border-radius:2px;box-shadow:0 2px 5px #00000012;min-width:0;overflow:hidden}
+.head{padding:20px 24px 15px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.section-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#eeeef0;color:var(--primary);flex:0 0 auto}
+.section-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:21px;line-height:1.3;font-weight:500;color:var(--primary);margin:0 0 4px}
+.head p,.small{color:var(--muted);font-size:13px;margin:0}
+.content{padding:22px 24px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 14px}
+.fields>div{min-width:0}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+input,select{width:100%;min-width:0;min-height:44px;border:1px solid #888;border-radius:4px;padding:9px 11px;background:white;color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid var(--primary);outline-offset:1px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:20px}
+button{border:1px solid transparent;padding:9px 18px;border-radius:24px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px;transition:background .15s}
+button:focus-visible,.back-home:focus-visible,summary:focus-visible{outline:3px solid #f3c34d;outline-offset:3px}
+.primary{background:var(--primary);color:white}.primary:hover{background:var(--primary-hover)}
+.secondary{background:white;color:var(--primary);border-color:var(--primary)}.secondary:hover,.link:hover{background:#eeeef0}
+.link{background:transparent;color:var(--primary);padding:8px 12px;font-size:13px}
+.result{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+.placeholder{color:var(--muted);font-size:13px;padding:12px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.metric{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:12px 10px}
+.metric span{display:block;color:var(--muted);font-size:12px;line-height:1.35;min-height:32px}
+.metric strong{font-size:26px;line-height:1.25;font-weight:600;color:var(--primary-hover);font-variant-numeric:tabular-nums}
+.result-label{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.35px;text-transform:uppercase;margin:20px 0 9px}
+.parcelas{display:flex;flex-wrap:wrap;gap:7px}
+.parcela{display:grid;place-items:center;min-width:42px;height:42px;background:#f0f0f0;color:var(--muted);border:1px solid var(--line);border-radius:4px;font-weight:600}
+.parcela.yes{background:#d4d4d8;color:var(--primary-hover);border-color:#a1a1aa}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:9px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:#d4d4d8;border:1px solid #a1a1aa;margin-right:4px}.legend i.no{background:#f0f0f0;border-color:var(--line)}
+.summary{font-size:21px;font-weight:600;color:var(--primary-hover);margin:9px 0}
+.detail{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.65}
+.warn,.error{padding:11px 12px;border-radius:4px;font-size:13px;margin-top:13px}
+.warn{background:#fff7e8;color:#80531a;border:1px solid #efdbb6}.error{background:#fff0ee;color:#992e2b;border:1px solid #edc3bd}
+.big{font-size:34px;line-height:1.25;font-weight:600;letter-spacing:-.45px;color:var(--primary-hover)}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:13px}
+summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--primary)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;font-weight:600;color:var(--primary-hover);background:#eee}tr.active td{background:#eeeef0;font-weight:600;color:var(--primary-hover)}
+.footer{border-top:1px solid var(--line);margin-top:28px;padding-top:15px;font-size:12px;color:var(--muted)}.footer p{margin:4px 0}
+.hidden{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+@media(max-width:700px){header{padding:23px 18px}main{padding:22px 14px 30px}.head,.content{padding:17px}.section-icon{width:42px;height:42px}h2{font-size:20px}}
+@media(max-width:420px){.fields{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}.metric{padding:9px 7px}.metric strong{font-size:23px}}
+@media print{body{background:white}header{background:white;color:var(--ink);padding:10px 0;border-top:0}header p{color:var(--muted)}.actions,.intro,.back-home{display:none}main{padding:10px 0}.grid{display:block}.card{margin-bottom:15px;break-inside:avoid;box-shadow:none}}
+
+.tool-card,.import-card{max-width:720px;width:100%;margin-left:auto;margin-right:auto}.tool-card{margin-top:0}.import-card{margin-top:20px}.full{grid-column:1/-1}.regimes{display:flex;gap:12px 24px;flex-wrap:wrap}.regimes label{display:flex;align-items:center;gap:7px;margin:0;font-weight:400}.regimes input{width:18px;min-height:18px;height:18px;accent-color:var(--primary)}fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-size:14px;font-weight:500;margin-bottom:8px}.intro{max-width:720px;margin-left:auto;margin-right:auto}.help{font-size:13px;color:var(--muted);margin:7px 0 0}.error:empty{display:none}.tool-card .footer{margin-top:20px}input[aria-invalid=true]{border-color:#992e2b}.tool-card .fields{margin-top:20px}
+
+#cpf{width:100%;max-width:220px;min-height:36px;padding:6px 10px}
+.competencia{width:100%;max-width:440px;margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}
+.competencia legend{padding:0;font-size:15px;font-weight:600;color:var(--primary-hover)}
+.year-nav{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:6px;align-items:center}
+.nav-arrow{border:1px solid var(--primary);background:white;color:var(--primary);border-radius:4px;font-size:20px;line-height:1;padding:0;min-height:34px}
+.nav-arrow:hover:not(:disabled){background:#eeeef0}button:disabled{opacity:.4;cursor:default}
+.year-nav select{text-align:center;font-weight:600;min-height:34px;padding:4px 9px;font-size:14px}
+.month-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:5px}
+.month-btn{border:1px solid var(--line);background:white;color:var(--primary-hover);border-radius:4px;padding:5px 2px;font-size:12px;font-weight:500;min-height:32px}
+.month-btn:hover{background:#eeeef0;border-color:var(--primary)}
+.month-btn[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:white;font-weight:600}
+.month-nav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:9px;padding:8px 0 0;border-top:1px solid #e4e4e7}
+.month-nav button{border-radius:4px;padding:4px 8px;min-height:32px;font-size:12px;white-space:nowrap}
+.current-competence{text-align:center;color:var(--primary-hover);font-size:13px;font-weight:600;line-height:1.3}
+.current-competence small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-bottom:2px}
+@media(max-width:380px){.month-nav{flex-wrap:wrap}.current-competence{order:-1;width:100%}.month-nav button{flex:1}}
+
+.paste-area{width:100%;min-height:96px;resize:vertical;border:2px dashed #a1a1aa;border-radius:4px;padding:14px;font:inherit;color:var(--ink);background:#fafafa}.paste-area:focus{outline:2px solid var(--primary);outline-offset:2px}.paste-area::placeholder{color:var(--muted)}.import-status{font-size:13px;margin-top:13px}.import-status:empty{display:none}.import-block{margin-top:18px}.import-block h3{font-size:15px;color:var(--primary-hover);margin:0}.table-scroll{overflow-x:auto} .table-scroll th,.table-scroll td{white-space:normal;overflow-wrap:anywhere;min-width:75px}.table-scroll td.money,.table-scroll th.money{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.raw-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;font:12px/1.5 monospace;background:var(--bg);padding:10px}.import-card .help{max-width:850px}.import-status.good{color:var(--green)}.import-status.bad{color:#992e2b}.import-status.note{color:#80531a}
+@media print{.paste-area,.import-card .help,#rawDetails,#importStatus{display:none}}
+.bookmarklet{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:white;text-decoration:none;border-radius:24px;padding:9px 18px;font-weight:600;font-size:14px;cursor:grab;min-height:40px;box-shadow:0 2px 0 rgba(0,0,0,.08)}.bookmarklet:hover{background:#1f7a59}.bookmarklet:active{cursor:grabbing}.setup{border:1px solid var(--line);padding:14px 16px;border-radius:4px;background:#fafafa}.setup p{margin:0 0 9px}.setup .help{margin:9px 0 0}.file-action{display:inline-flex;align-items:center;border:1px solid var(--primary);border-radius:24px;padding:9px 18px;color:var(--primary);cursor:pointer;font-weight:600;font-size:14px;margin:0}.file-action:hover{background:#eeeef0}.table-scroll th,.table-scroll td{white-space:nowrap;overflow-wrap:normal;min-width:0;padding:6px 8px}.table-scroll td:nth-child(4){white-space:normal;min-width:150px}.table-scroll table{width:max-content;min-width:100%;font-size:12px}.table-scroll th{font-size:12px}
+.extractor-ready{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;color:var(--muted);font-size:13px}.extractor-ready button{min-height:30px;padding:4px 0;text-decoration:underline}@media print{.setup,.file-action,.extractor-ready{display:none}}
+
+/* Ordenação exclusivamente visual, independente para cada relação. */
+.import-block .relation-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.import-block .reset-sort{font-size:12px;min-height:28px;padding:3px 0;text-decoration:underline}
+.table-scroll th .sort-header{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;border-radius:2px;color:inherit;font:inherit;padding:0;min-height:24px;white-space:nowrap;box-shadow:none}
+.table-scroll th.money .sort-header{justify-content:flex-end}
+.sort-indicator{font-size:11px;line-height:1;color:#646464;min-width:12px;text-align:center}
+.table-scroll th[aria-sort="ascending"] .sort-indicator,.table-scroll th[aria-sort="descending"] .sort-indicator{color:var(--primary);font-weight:700}
+.table-scroll th[aria-sort="ascending"],.table-scroll th[aria-sort="descending"]{background:#eeeef0}
+@media print{.reset-sort,.sort-indicator{display:none!important}}
+
+/* Seleção e identificação da folha; campos originais permanecem nos dados. */
+.sheet-id{border:1px solid var(--line);background:#fafafa;border-radius:4px;padding:12px 14px;margin:16px 0 10px}
+.sheet-id h3{margin:0 0 8px;color:var(--primary-hover);font-size:15px}.identity-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}.identity-grid div:first-child{grid-column:1/-1}.identity-grid small{display:block;color:var(--muted);font-size:12px}.identity-grid strong{font-size:14px;overflow-wrap:anywhere}.sheet-id .help{margin-top:8px}
+.table-scroll th,.table-scroll td{padding:6px 8px}.table-scroll td.rubric-desc{white-space:normal;min-width:145px}.table-scroll td:nth-child(4):not(.rubric-desc){white-space:nowrap;min-width:0}.table-scroll .select-cell{min-width:30px;width:30px;text-align:center;padding:5px}.select-cell input{width:16px;height:16px;min-height:16px;padding:0;margin:0;accent-color:var(--primary);vertical-align:middle}.table-scroll tr.is-selected td{background:#e4e4e7}.selection-summary{font-size:13px;color:var(--muted);margin:8px 0 0}.print-sheet{display:none}
+@media print{ @page{size:A4 landscape;margin:13mm}body{background:#fff;color:#222}body>header,body>main{display:none!important}.print-sheet{display:block!important;font:11pt/1.4 Arial,sans-serif}.print-sheet h1{font-size:18pt;color:#3f3f46;margin:0 0 8px}.print-sheet h3{font-size:12pt;margin:16px 0 5px}.print-sheet table{width:100%;font-size:9pt;table-layout:auto;margin:5px 0 12px}.print-sheet th,.print-sheet td{padding:5px 6px;border-bottom:1px solid #bbb;overflow-wrap:anywhere;white-space:normal}.print-sheet th{background:#eee;color:#111;font-size:9pt}.print-sheet thead{display:table-header-group}.print-sheet tr{break-inside:avoid}.print-sheet .money{text-align:right;white-space:nowrap}.print-sheet .sheet-id{background:white}.print-sheet .small{font-size:9pt}.print-sheet section{break-inside:auto}}
+
+/* Orientações de uso */
+.guide-card{max-width:720px;width:100%;margin:0 auto 20px;background:#fff;border:1px solid #dedee1;border-radius:3px;box-shadow:0 2px 5px #00000012;overflow:hidden;padding:0}
+.guide-card>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 18px;background:#f0f0f2;color:var(--primary);font-size:15px;font-weight:600;cursor:pointer}
+.guide-card>summary::-webkit-details-marker{display:none}.guide-card>summary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.guide-chevron{margin-left:auto;transition:transform .15s}.guide-card[open] .guide-chevron{transform:rotate(180deg)}
+.guide-content{padding:16px 20px 18px;font-size:13px;line-height:1.6}.guide-content h3{font-size:14px;font-weight:600;color:var(--primary-hover);margin:0 0 8px}.guide-content ol{margin:0;padding-left:21px}.guide-content li+li{margin-top:6px}.guide-privacy{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}.guide-privacy h3{display:flex;align-items:center;gap:7px}.guide-privacy svg{width:19px;height:19px;fill:none;stroke:var(--primary);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.guide-privacy p{margin:0 0 7px}.guide-content .actions{margin-top:12px}.guide-content button{min-height:34px;padding:5px 17px;font-size:13px}
+@media(max-width:700px){.guide-content{padding:14px 17px}.guide-card>summary{padding:12px 17px}}
+@media print{.guide-card{display:none!important}}
+
+/* Ilustração local da configuração do favorito. */
+.setup .drag-instruction{font-size:13px;font-weight:600;color:var(--primary-hover);margin:9px 0 8px}
+.bookmark-guide{margin:12px 0 9px;max-width:560px;pointer-events:none}.bookmark-guide svg{display:block;width:100%;height:auto;font-family:"Segoe UI",Arial,sans-serif}.bookmark-guide figcaption{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* Totalização manual: nenhuma decisão por natureza ou tipo de rubrica. */
+.calc-help{font-size:12px;color:var(--muted);margin:5px 0 0}
+.relation-total{font-size:13px;text-align:right;color:var(--primary-hover);margin:8px 0 0;font-weight:600}
+.calculation-summary{border:1px solid var(--line);background:#f7f7f8;border-radius:4px;padding:14px 16px;margin-top:18px}
+.calc-label{font-size:13px;color:var(--muted);margin:0 0 3px}.calc-value{font-size:27px;font-weight:600;color:var(--primary-hover);font-variant-numeric:tabular-nums;margin:0;overflow-wrap:anywhere}
+.calc-breakdown{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:8px;font-size:13px}.calc-warning{font-size:12px;color:#992e2b;margin:6px 0 0}
+@media print{.print-sheet .calculation-summary{background:white;border-color:#aaa;break-inside:avoid}.print-sheet .calc-value{font-size:17pt}.print-sheet .relation-total{font-size:10pt}}
+/* Rubricas: largura útil da tela, sem rolagem horizontal. */
+@media screen{
+main{max-width:1440px}.import-card{max-width:none}.table-scroll{overflow:visible;min-width:0}.table-scroll table{width:100%;min-width:0;table-layout:fixed}.table-scroll th,.table-scroll td,.table-scroll td:nth-child(4):not(.rubric-desc),.table-scroll td.rubric-desc,.table-scroll td.money,.table-scroll th.money{white-space:normal;overflow-wrap:anywhere;min-width:0;padding:6px 7px}.table-scroll th.rubric-desc{width:25%}.table-scroll th.money{width:13%}.table-scroll .select-cell{width:32px;min-width:0}.table-scroll th.simulation-cell{width:15%}.table-scroll th .sort-header{white-space:normal;max-width:100%;min-width:0;gap:3px;text-align:left;overflow-wrap:anywhere}.table-scroll th .sort-header span:first-child{min-width:0}.table-scroll .sort-indicator{flex-shrink:0}.table-scroll .simulation-cell input{width:100%;min-width:0;min-height:30px;padding:4px 6px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}.table-scroll .simulation-cell input[aria-invalid=true]{border-color:#992e2b;background:#fff0ee}.table-scroll .simulation-cell{text-align:right}
+}
+@media screen and (max-width:600px){.table-scroll table{display:block}.table-scroll thead,.table-scroll tbody{display:block}.table-scroll thead tr{display:flex;flex-wrap:wrap;gap:4px;background:#eee;padding:5px}.table-scroll thead th,.table-scroll thead th.rubric-desc,.table-scroll thead th.money,.table-scroll thead th.simulation-cell{width:auto;flex:0 1 auto;display:block;border:0}.table-scroll tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line);padding:7px 0}.table-scroll tbody td,.table-scroll tbody .select-cell{display:block;width:auto;min-width:0;border:0;text-align:left}.table-scroll tbody td:before{content:attr(data-label);display:block;color:var(--muted);font-size:11px;font-weight:600}.table-scroll tbody td.rubric-desc,.table-scroll tbody td.simulation-cell{grid-column:1/-1}.table-scroll tbody td.money,.table-scroll tbody td.simulation-cell{text-align:left}.table-scroll .simulation-cell input{max-width:180px}}
+/* Controle individual de simulação: independente da seleção para o cálculo. */
+@media screen{.table-scroll .simulation-cell{text-align:left}.table-scroll .simulation-toggle{display:flex;align-items:center;gap:5px;font-size:12px;line-height:1.3;font-weight:400;margin:0;cursor:pointer}.table-scroll .simulation-toggle input{width:15px;height:15px;min-width:15px;min-height:15px;padding:0;margin:0;accent-color:var(--primary);flex-shrink:0}.table-scroll .simulation-cell .rubric-simulation{margin-top:6px;max-width:170px}}
+
+/* 0.30 — tabela compacta, com espaço reservado à descrição. */
+@media screen and (min-width:601px){
+ .import-card{max-width:1040px}
+ .table-scroll table{width:100%;max-width:960px;table-layout:fixed}
+ .table-scroll th,.table-scroll td,.table-scroll td:nth-child(4):not(.rubric-desc),.table-scroll td.rubric-desc,.table-scroll td.money,.table-scroll th.money{padding:5px 5px}
+ .table-scroll th.rubric-desc{width:auto}
+ .table-scroll th.compact-type{width:11%}
+ .table-scroll th.compact-nature{width:10%}
+ .table-scroll th.compact-quantity{width:9%}
+ .table-scroll th.compact-unit{width:10%}
+ .table-scroll th.money{width:11%}
+ .table-scroll th.simulation-cell{width:16%}
+ .table-scroll .select-cell{width:28px;padding:4px}
+ .table-scroll th .sort-header{gap:2px;min-height:20px}
+ .table-scroll .simulation-toggle{font-size:11px;gap:4px}
+ .table-scroll .simulation-cell .rubric-simulation{max-width:108px;min-height:26px;margin-top:4px;padding:3px 5px}
+}
+.print-button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+/* 0.34 — simulação como ação secundária, sem rótulo repetido. */
+@media screen{
+ .table-scroll th.simulation-cell{width:8%;text-align:center;font-weight:500;color:var(--muted)}
+ .table-scroll td.simulation-cell{text-align:center}
+ .table-scroll .simulation-toggle{position:relative;display:inline-flex;align-items:center;justify-content:center;width:27px;height:26px;margin:0 auto;border:1px solid transparent;border-radius:4px;color:#646464;vertical-align:middle;cursor:pointer}
+ .table-scroll .simulation-toggle:hover{color:var(--primary);background:#f0f0f2;border-color:#d4d4d8}
+ .table-scroll .simulation-toggle input{position:absolute;opacity:0;width:1px;height:1px;min-width:0;min-height:0;margin:0;pointer-events:none}
+ .table-scroll .simulation-toggle svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+ .table-scroll .simulation-toggle:has(input:focus-visible){outline:2px solid var(--primary);outline-offset:1px}
+ .table-scroll .simulation-toggle:has(input:checked){color:var(--primary);background:#eeeef0;border-color:#a1a1aa}
+ .table-scroll .simulation-cell .rubric-simulation{display:block;width:100%;max-width:112px;margin:3px auto 0;min-height:26px}
+}
+@media screen and (min-width:601px){.table-scroll table:has(.rubric-sim-toggle:checked) th.simulation-cell{width:14%}}
+@media screen and (max-width:600px){.table-scroll thead th.simulation-cell{width:auto}.table-scroll tbody td.simulation-cell{display:flex;align-items:center;gap:8px;text-align:left}.table-scroll tbody td.simulation-cell:before{display:inline;font-weight:400}.table-scroll .simulation-toggle,.table-scroll .simulation-cell .rubric-simulation{margin:0}.table-scroll .simulation-cell .rubric-simulation{max-width:112px}}
+
+</style></head><body>
+<header><div class="wrap"><h1>Abono Salarial - Folhas e rubricas</h1><p>Acesso às folhas de pagamento no eSocial</p></div></header>
+<main>
+<a class="back-home" href="index.html">← Voltar à central de ferramentas</a>
+<div class="intro"><span class="tag" id="toolVersion" data-version="0.40"></span></div>
+<details class="guide-card" id="gettingStarted" open>
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Antes de começar</span><svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="guide-content">
+<h3>Orientações iniciais</h3>
+<ol>
+<li>Acesse o eSocial com seu perfil institucional autorizado.</li>
+<li>Mantenha o eSocial e a ferramenta Folhas e rubricas na mesma janela do navegador, com a sessão do eSocial ativa.</li>
+<li>Configure o favorito de extração de rubricas. Esse procedimento precisa ser realizado uma vez por versão da ferramenta, em cada navegador. A cada atualização, substitua o favorito anterior.</li>
+<li>No eSocial, acesse o sistema com seu perfil de atendente e informe a inscrição (CNPJ ou CPF) do empregador para o qual deseja realizar a consulta.</li>
+</ol>
+<div class="guide-privacy">
+<h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.2 3.1 7 7.5 9 4.4-2 7.5-4.8 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Segurança e privacidade</h3>
+<p>Esta ferramenta não possui acesso próprio ao eSocial, não realiza autenticação e não solicita credenciais de acesso.</p>
+<p>A consulta e a extração das rubricas são realizadas pelo próprio usuário, utilizando sua sessão autenticada no eSocial.</p>
+<p>Nenhum dado pessoal, informação remuneratória ou conteúdo das folhas de pagamento é armazenado permanentemente pela ferramenta ou enviado a servidores externos. Todo o processamento ocorre localmente, no navegador do usuário.</p>
+</div>
+<div class="actions"><button type="button" class="secondary" id="guideUnderstood">Entendi</button></div>
+</div></details>
+<section class="card tool-card" aria-labelledby="titulo">
+<div class="head"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4M8 18h4"/></svg></span><div><h2 id="titulo">Consultar folha de pagamento</h2><p>Informe os dados do trabalhador e a competência.</p></div></div>
+<div class="content">
+<form id="consulta" autocomplete="off" novalidate>
+<div class="regimes"><label for="rpps"><input type="checkbox" id="rpps" name="rpps">É servidor público (RPPS)?</label></div>
+<div class="fields"><div class="full"><label for="cpf">CPF do trabalhador</label><input id="cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" required autocomplete="off" spellcheck="false" aria-describedby="erro"></div>
+</div>
+<fieldset class="competencia"><legend>Competência</legend>
+<label for="ano">Ano</label>
+<div class="year-nav"><button type="button" class="nav-arrow" id="anoAnterior" aria-label="Ano anterior" title="Ano anterior">‹</button><select id="ano" required></select><button type="button" class="nav-arrow" id="anoSeguinte" aria-label="Próximo ano" title="Próximo ano">›</button></div>
+<div style="margin-top:8px" id="mesLabel"><label style="margin-bottom:0">Mês</label></div>
+<div class="month-grid" id="meses" role="group" aria-labelledby="mesLabel"></div>
+<input type="hidden" id="mes" value="">
+<div class="month-nav"><button type="button" class="secondary" id="mesAnterior">‹ Mês anterior</button><div class="current-competence" aria-live="polite"><small>Competência selecionada</small><span id="competenciaAtual">Selecione o mês</span></div><button type="button" class="secondary" id="mesSeguinte">Próximo mês ›</button></div>
+</fieldset>
+<div id="erro" class="error" role="alert"></div>
+<div class="actions"><button class="primary" type="submit">Abrir folha no Esocial</button><button class="secondary" type="reset">Limpar</button></div>
+</form>
+<div class="footer"><p>Antes da consulta, acesse o eSocial no mesmo navegador, utilizando seu perfil autorizado.</p><p><strong>Importante: esta ferramenta não acessa o eSocial por conta própria nem armazena permanentemente dados dos trabalhadores. Todo acesso ao sistema é realizado pelo próprio usuário, por meio de sua sessão autenticada.</strong></p><p>O CPF integra o endereço da consulta e pode constar no histórico do navegador.</p><p>Iniciativa independente, não oficial. Acesso sujeito às permissões do eSocial.</p></div>
+</div></section>
+<section class="card import-card" aria-labelledby="importTitle">
+<div class="head"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><div><h2 id="importTitle">Importar rubricas</h2><p>Extraia as rubricas da folha aberta no eSocial, mesmo que a consulta tenha sido feita diretamente no sistema.</p></div></div>
+<div class="content">
+<div id="setupReady" class="extractor-ready hidden"><span>Extrator já configurado</span><button type="button" class="link" id="reconfigureBookmark">Clique caso queira baixar novamente o extrator</button></div><div class="setup" id="bookmarkSetup"><p><strong>Configuração do favorito (uma vez por versão)</strong></p><p class="small">Se a barra de favoritos estiver oculta, pressione <strong>Ctrl + Shift + B</strong>.</p><p class="drag-instruction">Clique e arraste este botão para a barra de favoritos.</p><a id="bookmarklet" class="bookmarklet" draggable="true" href="#">Extrair rubricas</a>
+<figure class="bookmark-guide">
+<svg viewBox="0 0 560 154" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bookmarkGuideTitle bookmarkGuideDesc">
+<title id="bookmarkGuideTitle">Como adicionar Extrair rubricas à barra de favoritos</title><desc id="bookmarkGuideDesc">Ilustração de um navegador com a barra de favoritos logo abaixo do endereço. Uma seta mostra o movimento de arrastar o botão Extrair rubricas até essa barra.</desc>
+<defs><marker id="bookmarkArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#18181b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="1" y="1" width="558" height="152" rx="7" fill="#fff" stroke="#d4d4d8"/>
+<path d="M2 8 Q2 2 8 2 H552 Q558 2 558 8 V24 H2Z" fill="#e4e4e7"/>
+<path d="M15 8 H135 Q142 8 142 15 V24 H15Z" fill="#fff"/>
+<text x="25" y="19" font-size="10.5" font-weight="600" fill="#3f3f46">Folhas e rubricas</text>
+<path d="M152 12v8m-4-4h8" stroke="#646464" stroke-width="1.4" stroke-linecap="round"/>
+<g fill="none" stroke="#646464" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 36h10m-6-5-5 5 5 5M34 36h10m-5-5 5 5-5 5"/><path d="M61 33a5 5 0 1 0 1 6m-1-6v5h-5"/></g>
+<rect x="78" y="27" width="468" height="19" rx="9.5" fill="#f0f0f2"/>
+<text x="90" y="40" font-size="10" fill="#646464">Barra de endereços</text>
+<rect x="2" y="51" width="556" height="31" fill="#f0f0f2"/>
+<path d="M2 51H558M2 82H558" stroke="#d4d4d8"/>
+<path d="M15 59h9v14l-4.5-3-4.5 3z" fill="none" stroke="#646464" stroke-width="1.3"/>
+<text x="30" y="70" font-size="11" fill="#52525b">eSocial</text>
+<rect x="95" y="55" width="139" height="23" rx="4" fill="#176248" stroke="#176248" stroke-width="1.5" stroke-dasharray="4 2"/>
+<path d="M104 60h8v12l-4-3-4 3z" fill="none" stroke="#ffffff" stroke-width="1.3"/>
+<text x="119" y="70" font-size="11" font-weight="600" fill="#ffffff">Extrair rubricas</text>
+<text x="545" y="70" font-size="11" text-anchor="end" fill="#52525b">Barra de favoritos</text>
+<rect x="31" y="111" width="145" height="29" rx="14.5" fill="#176248"/>
+<text x="103.5" y="129" font-size="11.5" font-weight="600" text-anchor="middle" fill="#fff">Extrair rubricas</text>
+<path d="M179 124 C250 119 251 95 194 80" fill="none" stroke="#18181b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#bookmarkArrow)"/>
+<text x="265" y="116" font-size="12" font-weight="600" fill="#176248">Arraste até a barra</text>
+</svg>
+<figcaption>Ilustração: o favorito ficará disponível na barra do navegador.</figcaption></figure><p class="help">Com a folha de pagamento aberta no eSocial, clique no favorito <strong>Extrair rubricas</strong>. Se a folha tiver sido aberta diretamente no eSocial, o resultado será exibido em uma nova aba desta ferramenta.</p></div>
+<div id="importStatus" class="import-status" role="status" aria-live="polite"></div>
+<div id="importActionsHome"><div id="importActions" class="actions hidden" style="margin-top:8px"><!-- Botão de limpeza manual preservado para eventual reativação. -->
+<button type="button" id="clearImport" class="secondary hidden" hidden>Limpar rubricas</button><button type="button" id="printRubrics" class="primary print-button" disabled><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M17 12h1"/></svg>Imprimir</button><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div></div>
+
+<div id="sheetIdentity" class="hidden"></div><div id="importResults"></div><div id="calculationSummary" class="calculation-summary hidden" aria-live="polite"></div>
+<p class="help" style="margin-top:18px">Importação experimental. Confira o trabalhador, a competência e as rubricas na folha original. Não há envio de rubricas a servidores pela ferramenta. A extração respeita a sessão e as permissões do navegador.</p>
+</div></section>
+</main>
+<div id="printSheet" class="print-sheet"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+// A cada publicação, altere data-version no elemento toolVersion.
+// A mesma versão identifica o favorito, valida a extração e controla a configuração.
+const TOOL_VERSION=$('toolVersion').dataset.version;
+$('toolVersion').textContent='Versão '+TOOL_VERSION+' · Experimental';
+function formatCpf(value){return value.replace(/\D/g,'').replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3}\.\d{3})(\d)/,'$1.$2').replace(/^(\d{3}\.\d{3}\.\d{3})(\d)/,'$1-$2');}
+function validCpf(cpf){if(!/^\d{11}$/.test(cpf)||/^(\d)\1{10}$/.test(cpf))return false;for(let n=9;n<=10;n++){let sum=0;for(let i=0;i<n;i++)sum+=Number(cpf[i])*(n+1-i);let d=(sum*10)%11;if(d===10)d=0;if(d!==Number(cpf[n]))return false;}return true;}
+const minYear=2019;
+const maxYear=Math.max(minYear,new Date().getFullYear());
+function buildUrl(cpf,ano,mes,regime){if(!validCpf(cpf)||!/^\d{4}$/.test(ano)||Number(ano)<minYear||Number(ano)>maxYear||!/^(0[1-9]|1[0-2])$/.test(mes)||!['RGPS','RPPS'].includes(regime))throw new Error('Dados inválidos');const route=regime==='RGPS'?'RemuneracaoCompleto':'RemuneracaoRPPSCompleto';return 'https://www.esocial.gov.br/portal/FolhaPagamento/'+route+'?cpf='+cpf+'&competencia='+ano+mes+'&possuiDae=False&tipo=1200&visualizar=true';}
+for(let a=maxYear;a>=minYear;a--){const option=document.createElement('option');option.value=String(a);option.textContent=String(a);$('ano').append(option);}
+function clearError(){ $('erro').textContent='';for(const id of ['cpf','ano','meses'])$(id).removeAttribute('aria-invalid'); }
+function showError(id,msg){const field=id==='mes'?$('meses'):$(id);field.setAttribute('aria-invalid','true');$('erro').textContent=msg;(id==='mes'?field.querySelector('button'):field).focus();}
+$('cpf').addEventListener('input',e=>{const raw=e.target.value.replace(/\D/g,'');e.target.value=formatCpf(raw);clearError();invalidateIfChanged();});
+const nomes=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const curYear=String(maxYear);
+$('ano').value=curYear;
+for(const o of $('ano').options)o.defaultSelected=o.value===curYear;
+nomes.forEach((nome,i)=>{const b=document.createElement('button');b.type='button';b.className='month-btn';b.textContent=nome.slice(0,3).toUpperCase();b.title=nome;b.setAttribute('aria-label',nome);b.dataset.month=String(i+1).padStart(2,'0');b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{ $('mes').value=b.dataset.month;clearError();renderCompetencia();invalidateIfChanged(); });$('meses').append(b);});
+function renderCompetencia(){const a=Number($('ano').value),m=Number($('mes').value);for(const b of $('meses').children)b.setAttribute('aria-pressed',String(b.dataset.month===$('mes').value));$('competenciaAtual').textContent=m?nomes[m-1]+' / '+a:'Selecione o mês';$('anoAnterior').disabled=a<=minYear;$('anoSeguinte').disabled=a>=maxYear;$('mesAnterior').disabled=!m||(a===minYear&&m===1);$('mesSeguinte').disabled=!m||(a===maxYear&&m===12);}
+function moveYear(delta){const a=Number($('ano').value)+delta;if(a<minYear||a>maxYear)return;$('ano').value=String(a);clearError();renderCompetencia();invalidateIfChanged();}
+function moveMonth(delta){let a=Number($('ano').value),m=Number($('mes').value);if(!m)return;m+=delta;if(m===0){a--;m=12;}if(m===13){a++;m=1;}if(a<minYear||a>maxYear)return;$('ano').value=String(a);$('mes').value=String(m).padStart(2,'0');clearError();renderCompetencia();invalidateIfChanged();}
+$('anoAnterior').addEventListener('click',()=>moveYear(-1));$('anoSeguinte').addEventListener('click',()=>moveYear(1));$('mesAnterior').addEventListener('click',()=>moveMonth(-1));$('mesSeguinte').addEventListener('click',()=>moveMonth(1));
+$('ano').addEventListener('change',()=>{clearError();renderCompetencia();invalidateIfChanged();});
+$('consulta').addEventListener('reset',()=>{clearError();requestAnimationFrame(()=>{$('mes').value='';$('ano').value=curYear;renderCompetencia();});});
+renderCompetencia();
+$('consulta').addEventListener('submit',e=>{e.preventDefault();clearError();const cpf=$('cpf').value.replace(/\D/g,'');const ano=$('ano').value,mes=$('mes').value,regime=$('rpps').checked?'RPPS':'RGPS';if(!validCpf(cpf)){showError('cpf','Informe um CPF válido com 11 dígitos.');return;}if(!ano){showError('ano','Selecione o ano da competência.');return;}if(!mes){showError('mes','Selecione o mês da competência.');return;}const url=buildUrl(cpf,ano,mes,regime);openSheet(url,cpf,ano+mes,regime);});
+
+// Importação local: o HTML colado é lido em um template inerte; nunca é inserido na página.
+const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+const tidy=s=>String(s??'').replace(/\r/g,'').replace(/\s+/g,' ').trim();
+function headerInfo(cells){const n=cells.map(normalize);const type=n.indexOf('tipo'),desc=n.findIndex(v=>v==='descricao'||v==='descricao da rubrica'),value=n.indexOf('valor');return type>=0&&desc>=0&&value>=0?{type,desc,value}:null;}
+function parseRows(rows){const groups=[];let group=null;let skipped=0;for(const row of rows){const cells=row.map(tidy);if(!cells.some(Boolean))continue;const h=headerInfo(cells);if(h){group={headers:cells,info:h,rows:[]};groups.push(group);continue;}if(!group)continue;if(cells.length!==group.headers.length){skipped++;continue;}group.rows.push(cells);}
+return {groups:groups.filter(g=>g.rows.length),skipped};}
+function parseHtml(html){const tpl=document.createElement('template');tpl.innerHTML=html;const groups=[];let skipped=0;for(const table of tpl.content.querySelectorAll('table')){const rows=Array.from(table.rows).filter(tr=>!Array.from(tr.cells).some(c=>c.querySelector('table'))).map(tr=>Array.from(tr.cells).map(c=>c.textContent));const r=parseRows(rows);groups.push(...r.groups);skipped+=r.skipped;}return {groups,skipped};}
+function parseText(text){return parseRows(text.split(/\r?\n/).map(line=>line.split('\t')));}
+function setStatus(msg,kind){$('importStatus').textContent=msg;$('importStatus').className='import-status '+kind;}
+function parkImportActions(){ $('importActionsHome').append($('importActions')); }
+function toggleImportActions(show){$('importActions').classList.toggle('hidden',!show);}
+// Valores monetários e quantitativos são comparados numericamente em formato pt-BR.
+const rubricCollator=new Intl.Collator('pt-BR',{numeric:true,sensitivity:'base'});
+function rubricNumber(value){
+  let t=String(value??'').trim().replace(/R\$|[\s\u00a0]/g,'');
+  if(!t)return null;
+  if(/^\(.*\)$/.test(t))t='-'+t.slice(1,-1);
+  if(!/^[+-]?(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d+)?$/.test(t))return null;
+  const n=Number(t.replace(/\./g,'').replace(',','.'));
+  return Number.isFinite(n)?n:null;
+}
+function compareRubricCells(a,b,numeric,dir){
+  const sa=String(a??'').trim(),sb=String(b??'').trim();
+  if(!sa||!sb)return sa? -1:sb?1:0;
+  if(numeric){const na=rubricNumber(sa),nb=rubricNumber(sb);if(na!==null&&nb!==null)return dir*(na-nb);if(na===null&&nb!==null)return 1;if(na!==null&&nb===null)return -1;}
+  return dir*rubricCollator.compare(sa,sb);
+}
+const omittedColumns=new Set(['tabela','codigo','incp','infgts','inpis','numero contrato','numero do contrato','fator','indir','acoes']);
+const columnKey=s=>normalize(s).replace(/[^a-z0-9]/g,'');
+const omittedKeys=new Set([...omittedColumns].map(columnKey));
+let currentImport=null;
+function identityNode(meta){
+  const box=document.createElement('div');box.className='sheet-id';
+  const h=document.createElement('h3');h.textContent='Identificação da folha';box.append(h);
+  const grid=document.createElement('div');grid.className='identity-grid';
+  for(const [label,value] of [['Trabalhador',meta.name||'Não identificado no eSocial'],['CPF',meta.cpf||'Não identificado na página'],['Competência',meta.competencia.slice(4)+'/'+meta.competencia.slice(0,4)]]){const item=document.createElement('div'),l=document.createElement('small'),v=document.createElement('strong');l.textContent=label;v.textContent=value;item.append(l,v);grid.append(item);}
+  box.append(grid);const note=document.createElement('p');note.className='help';note.textContent='Fonte: eSocial · Competência obtida do endereço da folha.';box.append(note);return box;
+}
+// Centavos inteiros: evita arredondamentos de ponto flutuante e valores inválidos como zero.
+function rubricCents(value){
+ let t=String(value??'').trim().replace(/R\$|[\s\u00a0]/g,'');
+ if(/^\(.*\)$/.test(t))t='-'+t.slice(1,-1);
+ if(!/^[+-]?(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$/.test(t))return null;
+ const negative=t.startsWith('-');t=t.replace(/^[+-]/,'').replace(/\./g,'');const [whole,frac='']=t.split(',');
+ const cents=BigInt(whole)*100n+BigInt(frac.padEnd(2,'0'));return negative?-cents:cents;
+}
+function moneyCents(value){const negative=value<0n,n=negative?-value:value;return (negative?'−':'')+'R$ '+(n/100n).toLocaleString('pt-BR')+','+String(n%100n).padStart(2,'0');}
+function totalsFor(root){
+ let total=0n,originalTotal=0n,count=0,invalid=0,originalInvalid=0,simulated=0;
+ for(const row of root.querySelectorAll('tbody tr')){if(!row.querySelector('.rubric-check')?.checked)continue;count++;
+  const original=rubricCents(row.querySelector('td.money')?.textContent);
+  const activeSimulation=row.querySelector('.rubric-sim-toggle').checked;
+  const raw=row.querySelector('.rubric-simulation').value.trim();
+  if(original===null)originalInvalid++;else originalTotal+=original;
+  if(activeSimulation)simulated++;const cents=activeSimulation?rubricCents(raw):original;
+  if(cents===null){invalid++;continue;}
+  total+=cents;
+ }
+ return {total,originalTotal,count,invalid,originalInvalid,simulated};
+}
+function calculationNode(t){
+ const box=document.createElement('div');box.className='calculation-summary';
+ const label=document.createElement('p');label.className='calc-label';label.textContent='Rubricas indicadas pelo analista';box.append(label);
+ const value=document.createElement('p');value.className='calc-value';value.textContent=t.invalid?'Não calculado':moneyCents(t.total);box.append(value);
+ if(t.invalid){const w=document.createElement('p');w.className='calc-warning';w.textContent=t.invalid+' rubrica(s) marcada(s) com valor inválido. Informe um valor simulado válido, desative a simulação ou desmarque a linha para calcular.';box.append(w);}
+ else if(t.simulated){const breakdown=document.createElement('div');breakdown.className='calc-breakdown';const span=document.createElement('span');span.textContent='Total original da seleção: '+(t.originalInvalid?'Não calculado':moneyCents(t.originalTotal));breakdown.append(span);box.append(breakdown);}
+ const note=document.createElement('p');note.className='calc-help';note.textContent='Resultado aritmético das rubricas indicadas pelo analista. Não representa automaticamente a remuneração para fins de Abono Salarial.';box.append(note);return box;
+}
+function relationTotalText(t){return 'Subtotal da seleção: '+(t.invalid?'Não calculado (valor inválido)':moneyCents(t.total));}
+function updateSelection(){
+ const root=$('importResults'),checks=[...root.querySelectorAll('tbody .rubric-check')],count=checks.filter(c=>c.checked).length;
+ $('printRubrics').disabled=!count||totalsFor(root).invalid>0;
+ for(const sec of root.querySelectorAll('.import-block')){const t=totalsFor(sec);const n=sec.querySelectorAll('tbody .rubric-check').length;sec.querySelector('.selection-summary').textContent=t.count+' de '+n+' rubrica(s) marcada(s). Use o ícone de lápis se precisar simular outro valor.';sec.querySelector('.relation-total').textContent=relationTotalText(t);}
+ const summary=$('calculationSummary');summary.replaceChildren();summary.classList.toggle('hidden',!checks.length);if(checks.length){const node=calculationNode(totalsFor(root));summary.append(...node.childNodes);}
+}
+function buildPrint(){
+ const target=$('printSheet');target.replaceChildren();const heading=document.createElement('h1');heading.textContent='Abono Salarial — Folhas e rubricas';target.append(heading);
+ if(!currentImport){const p=document.createElement('p');p.textContent='Nenhuma folha extraída.';target.append(p);return;}
+ target.append(identityNode(currentImport.meta));let total=0;
+ for(const sec of $('importResults').querySelectorAll('.import-block')){
+  const chosen=[...sec.querySelectorAll('tbody tr')].filter(tr=>tr.querySelector('.rubric-check')?.checked);if(!chosen.length)continue;total+=chosen.length;
+  const block=document.createElement('section'),h=document.createElement('h3');h.textContent=sec.querySelector('h3').textContent.split(' · ')[0]+' · '+chosen.length+' rubrica(s) marcada(s)';block.append(h);
+  const table=document.createElement('table'),head=table.createTHead().insertRow();for(const th of sec.querySelectorAll('thead th:not(.select-cell)')){const c=document.createElement('th');c.textContent=th.classList.contains('simulation-cell')?'Valor simulado':(th.querySelector('.sort-header span')?.textContent||th.textContent);c.className=th.className;head.append(c);}
+  const body=table.createTBody();for(const row of chosen){const tr=body.insertRow();for(const td of row.querySelectorAll('td:not(.select-cell)')){const cell=tr.insertCell();if(td.classList.contains('simulation-cell')){const enabled=td.querySelector('.rubric-sim-toggle').checked;const n=rubricCents(td.querySelector('.rubric-simulation').value);cell.textContent=!enabled?'—':n===null?'Valor inválido':moneyCents(n);}else cell.textContent=td.textContent;cell.className=td.className;}}block.append(table);const subtotal=document.createElement('p');subtotal.className='relation-total';subtotal.textContent=relationTotalText(totalsFor(sec));block.append(subtotal);target.append(block);
+ }
+ if(total)target.append(calculationNode(totalsFor($('importResults'))));
+ const note=document.createElement('p');note.className='small';note.textContent=total?total+' rubrica(s) selecionada(s) pelo analista. Documento auxiliar, não oficial.':'Nenhuma rubrica marcada.';target.append(note);
+}
+$('printRubrics').addEventListener('click',()=>{if($('printRubrics').disabled)return;buildPrint();window.print();});
+window.addEventListener('beforeprint',buildPrint);window.addEventListener('afterprint',()=>$('printSheet').replaceChildren());
+function renderImport(result,source,meta){
+  parkImportActions();$('importResults').replaceChildren();$('sheetIdentity').replaceChildren();$('sheetIdentity').classList.add('hidden');currentImport=null;updateSelection();const count=result.groups.reduce((n,g)=>n+g.rows.length,0);
+  if(!count){toggleImportActions(false);setStatus('Nenhuma tabela de rubricas reconhecida. Abra os detalhes da folha no eSocial e execute o favorito novamente.','bad');return;}
+  currentImport={groups:result.groups,meta};$('sheetIdentity').append(identityNode(meta));$('sheetIdentity').classList.remove('hidden');
+  for(const [i,g] of result.groups.entries()){
+    const section=document.createElement('section');section.className='import-block';
+    const titlebar=document.createElement('div');titlebar.className='relation-head';
+    const title=document.createElement('h3');title.textContent='Relação de rubricas '+(i+1)+' · '+g.rows.length+' linha(s)';
+    const reset=document.createElement('button');reset.type='button';reset.className='link reset-sort hidden';reset.textContent='Ordem original';titlebar.append(title,reset);section.append(titlebar);
+    const wrap=document.createElement('div');wrap.className='table-scroll';const table=document.createElement('table');const head=table.createTHead().insertRow();
+    const columns=g.headers.map((h,i)=>({h,i})).filter(c=>!omittedKeys.has(columnKey(c.h)));
+    const tbody=table.createTBody();
+    const masterTh=document.createElement('th');masterTh.className='select-cell';masterTh.scope='col';const master=document.createElement('input');master.type='checkbox';master.setAttribute('aria-label','Marcar todas as rubricas desta relação');masterTh.append(master);head.append(masterTh);
+    // Mantém os mesmos elementos de linha para preservar futuras seleções e edições.
+    const original=g.rows.map((row,index)=>{const tr=tbody.insertRow();const checkCell=tr.insertCell();checkCell.className='select-cell';checkCell.dataset.label='Selecionar';const check=document.createElement('input');check.type='checkbox';check.className='rubric-check';check.setAttribute('aria-label','Marcar rubrica '+(row[g.info.desc]||String(index+1)));checkCell.append(check);for(const c of columns){const td=tr.insertCell();td.textContent=row[c.i];if(c.i===g.info.value)td.className='money';if(c.i===g.info.desc)td.classList.add('rubric-desc');td.dataset.label=c.h;}const simCell=tr.insertCell();simCell.className='simulation-cell';simCell.dataset.label='Valor simulado';const sim=document.createElement('input');sim.type='text';sim.inputMode='decimal';sim.autocomplete='off';sim.className='rubric-simulation';sim.placeholder='—';sim.setAttribute('aria-label','Valor simulado para '+(row[g.info.desc]||String(index+1)));const simLabel=document.createElement('label');simLabel.className='simulation-toggle';const toggle=document.createElement('input');toggle.type='checkbox';toggle.className='rubric-sim-toggle';toggle.setAttribute('aria-label','Simular outro valor para '+(row[g.info.desc]||String(index+1)));simLabel.title='Simular outro valor';const pencil=document.createElementNS('http://www.w3.org/2000/svg','svg');pencil.setAttribute('viewBox','0 0 24 24');pencil.setAttribute('aria-hidden','true');const pencilPath=document.createElementNS('http://www.w3.org/2000/svg','path');pencilPath.setAttribute('d','M13.5 6.5l4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20z');pencil.append(pencilPath);simLabel.append(toggle,pencil);sim.classList.add('hidden');sim.disabled=true;simCell.append(simLabel,sim);function syncSimulation(){simLabel.title=toggle.checked?'Desativar simulação':'Simular outro valor';sim.disabled=!toggle.checked;sim.classList.toggle('hidden',!toggle.checked);sim.setAttribute('aria-invalid',String(toggle.checked&&rubricCents(sim.value)===null));updateSelection();}toggle.addEventListener('change',()=>{syncSimulation();if(toggle.checked)sim.focus();});sim.addEventListener('input',syncSimulation);sim.addEventListener('blur',()=>{const n=rubricCents(sim.value);if(sim.value.trim()&&n!==null)sim.value=moneyCents(n).replace('R$ ','').replace('−','-');});check.addEventListener('change',()=>{tr.classList.toggle('is-selected',check.checked);syncMaster();updateSelection();});return {row,index,tr,check,sim};});
+    function syncMaster(){const count=original.filter(x=>x.check.checked).length;master.checked=count===original.length;master.indeterminate=count>0&&count<original.length;}
+    master.addEventListener('change',()=>{for(const item of original){item.check.checked=master.checked;item.tr.classList.toggle('is-selected',master.checked);}syncMaster();updateSelection();});
+    let sortIndex=null,sortDir=1;const headers=[];
+    function applySort(){
+      const ordered=sortIndex===null?original:[...original].sort((a,b)=>{
+        const c=columns.find(col=>col.i===sortIndex);const numeric=c.i===g.info.value||/^(quantidade|qtd\.?|fator|referencia|valor unitario|valor total)$/.test(normalize(c.h));
+        return compareRubricCells(a.row[c.i],b.row[c.i],numeric,sortDir)||a.index-b.index;
+      });
+      const fragment=document.createDocumentFragment();for(const item of ordered)fragment.append(item.tr);tbody.append(fragment);
+      for(const h of headers){const active=h.index===sortIndex;if(active)h.th.setAttribute('aria-sort',sortDir===1?'ascending':'descending');else h.th.removeAttribute('aria-sort');h.arrow.textContent=active?(sortDir===1?'↑':'↓'):'↕';h.button.title=active?(sortDir===1?'Ordenar em ordem decrescente':'Ordenar em ordem crescente'):'Ordenar em ordem crescente';}
+      reset.classList.toggle('hidden',sortIndex===null);
+    }
+    for(const c of columns){const th=document.createElement('th');th.scope='col';if(c.i===g.info.value)th.className='money';if(c.i===g.info.desc)th.classList.add('rubric-desc');else if(c.i===g.info.type)th.classList.add('compact-type');else if(/^(natureza|naturezarubrica|naturezadarubrica)$/.test(columnKey(c.h)))th.classList.add('compact-nature');else if(/^(quantidade|qtd|referencia|ref)$/.test(columnKey(c.h)))th.classList.add('compact-quantity');else if(/^(valorunitario|vrunitario|vlrunitario)$/.test(columnKey(c.h)))th.classList.add('compact-unit');
+      const button=document.createElement('button');button.type='button';button.className='sort-header';button.title='Ordenar em ordem crescente';
+      const label=document.createElement('span');label.textContent=c.h;const arrow=document.createElement('span');arrow.className='sort-indicator';arrow.textContent='↕';arrow.setAttribute('aria-hidden','true');button.append(label,arrow);th.append(button);head.append(th);headers.push({index:c.i,th,button,arrow});
+      button.addEventListener('click',()=>{sortDir=sortIndex===c.i?-sortDir:1;sortIndex=c.i;applySort();});
+    }
+    const opHead=document.createElement('th');opHead.className='simulation-cell';opHead.scope='col';opHead.textContent='Simular';opHead.title='Simular outro valor';head.append(opHead);
+    reset.addEventListener('click',()=>{sortIndex=null;sortDir=1;applySort();});
+    const selection=document.createElement('p');selection.className='selection-summary';selection.setAttribute('aria-live','polite');const subtotal=document.createElement('p');subtotal.className='relation-total';wrap.append(table);section.append(wrap,selection,subtotal);$('importResults').append(section);
+  }
+  const lastRelation=$('importResults').lastElementChild;lastRelation.querySelector('.selection-summary').after($('importActions'));
+  toggleImportActions(true);updateSelection();setStatus(count+' linha(s) em '+result.groups.length+' relação(ões) reconhecida(s) — '+source+'. '+(result.skipped?result.skipped+' linha(s) fora do padrão foram ignoradas. ':'')+'Confira a integridade com a folha original.',result.skipped?'note':'good');
+}
+
+// O favorito só opera nas duas rotas de consulta do eSocial. O código é local e não usa rede.
+function extractor(expectedOrigin,toolVersion,toolUrl){
+  const official='https://www.esocial.gov.br';
+  const u=new URL(location.href);
+  if(u.origin!==official||!/^\/portal\/FolhaPagamento\/Remuneracao(?:RPPS)?Completo\/?$/i.test(u.pathname)){alert('Abra os detalhes de uma folha de pagamento no eSocial e clique novamente no extrator.');return;}
+  const cpfUrl=u.searchParams.get('cpf')||'', competencia=u.searchParams.get('competencia')||'';
+  if(!/^\d{1,11}$/.test(cpfUrl)||!/^\d{4}(0[1-9]|1[0-2])$/.test(competencia)){alert('Não foi possível identificar CPF e competência no endereço da folha.');return;}
+  // O eSocial pode omitir zeros à esquerda do CPF na URL.
+  const cpf=cpfUrl.padStart(11,'0');
+  const regime=/RPPS/i.test(u.pathname)?'RPPS':'RGPS';
+  const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+  const tables=[];let blockedFrames=0;
+  const namesFound=new Set(),cardNamesFound=new Set(),cpfsFound=new Set();let cpfConflict=false;
+  const nameLabels=new Set(['nome','nome do trabalhador','nome do empregado','nome do servidor','nome completo','nome civil','nome do segurado']);
+  const cpfLabels=new Set(['cpf','cpf do trabalhador','cpf do empregado','cpf do servidor','cpf do segurado']);
+  const labelKey=t=>norm(t).replace(/\s*:\s*$/,'');
+  const visible=el=>!!el&&el.getClientRects().length>0&&el.ownerDocument.defaultView.getComputedStyle(el).visibility!=='hidden';
+  const valueOf=el=>el?String(el.matches('input,textarea')?el.value:(el.innerText||el.textContent||'')).trim():'';
+  function takeName(value,target=namesFound){const v=String(value||'').replace(/\s+/g,' ').trim();if(v.length>120||!/^\p{L}[\p{L}\p{M}'’\-]*(?: +[\p{L}\p{M}'’\-]+)+$/u.test(v))return;const n=norm(v);if([...nameLabels,...cpfLabels].includes(n)||/^(nome|cpf|data|competencia|razao social|empresa)\b/.test(n))return;target.add(v.toUpperCase());}
+  function takeCpf(value){const v=String(value||'').trim();const raw=v.replace(/[^\d*]/g,'');if(!/^[\d*]{11}$/.test(raw))return;if([...raw].some((c,i)=>c!=='*'&&c!==cpf[i])){cpfConflict=true;return;}if(raw===cpf)cpfsFound.add('***.***.'+raw.slice(6,9)+'-**');else if(/\d/.test(raw)){const masked='***.***.'+raw.slice(6,9)+'-**';if(/\d/.test(masked))cpfsFound.add(masked);}}
+  function scanIdentity(doc){
+    const body=doc.body;if(!body)return;
+    // Cartão de remuneração: nome sem rótulo, imediatamente antes de CPF,
+    // seguido pelo Período de Competência. Exige correspondência com a URL.
+    for(const el of body.querySelectorAll('div,section,article,fieldset,header,p,span,li,td')){
+      if(!visible(el)||el.closest('table'))continue;
+      const txt=el.innerText||'';
+      if(txt.length>400||!/(?:per[ií]odo\s+de\s+compet[eê]ncia)/i.test(txt))continue;
+      const lines=txt.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+      if(lines.length<3||lines.length>9)continue;
+      for(let i=1;i<lines.length;i++){
+        const cpfLine=lines[i].match(/^CPF\s*:?\s*(.*)$/i);if(!cpfLine)continue;
+        let j=i+1;let raw=cpfLine[1];if(!raw&&j<lines.length)raw=lines[j++];
+        const digits=raw.replace(/[.\-\s]/g,'');
+        if(!/^[\d*]{11}$/.test(digits)||!/[0-9]/.test(digits))continue;
+        const period=lines.slice(j).join(' ').match(/^per[ií]odo\s+de\s+compet[eê]ncia\s*:?\s*(0[1-9]|1[0-2])\s*\/\s*(\d{4})(?:\s|$)/i);
+        if(!period||period[2]+period[1]!==competencia)continue;
+        takeCpf(raw);
+        if([...digits].some((c,k)=>c!=='*'&&c!==cpf[k]))continue;
+        takeName(lines[i-1],cardNamesFound);
+      }
+    }
+    // Rótulos explícitos, inclusive pares valor/rótulo em cartões do eSocial.
+    for(const el of body.querySelectorAll('label,dt,th,td,span,strong,b,small,p,div')){
+      if(!visible(el)||el.closest('table')&&el.closest('table').querySelector('th')&&/natureza rubrica/i.test(el.closest('table').innerText.slice(0,350)))continue;
+      const t=valueOf(el);if(t.length>140||t.includes('\n'))continue;
+      const key=labelKey(t);let fn=nameLabels.has(key)?takeName:cpfLabels.has(key)?takeCpf:null;
+      if(fn){const linked=el.tagName==='LABEL'&&el.htmlFor?doc.getElementById(el.htmlFor):null;if(visible(linked))fn(valueOf(linked));else if(visible(el.nextElementSibling))fn(valueOf(el.nextElementSibling));else if(el.parentElement&&el.parentElement.children.length===2&&visible(el.previousElementSibling))fn(valueOf(el.previousElementSibling));}
+      const pair=t.match(/^([^:]{2,40}):\s*(.+)$/);if(pair){const k=labelKey(pair[1]);if(nameLabels.has(k))takeName(pair[2]);else if(cpfLabels.has(k))takeCpf(pair[2]);}
+    }
+    // CPF formatado presente no texto da página, apenas se coincidir com a consulta.
+    for(const m of (body.innerText||'').matchAll(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g)){if(m[0].replace(/\D/g,'')===cpf)takeCpf(m[0]);}
+  }
+  function maskName(v){const words=v.trim().normalize('NFC').split(/\s+/);return words.slice(0,2).map(w=>Array.from(w).filter(c=>/\p{L}/u.test(c)).slice(0,2).join('')+'***').join(' ')+(words.length>2?' ***':'');}
+  function scan(doc){
+    scanIdentity(doc);
+    for(const table of doc.querySelectorAll('table')){
+      const rows=Array.from(table.rows).filter(tr=>!Array.from(tr.cells).some(c=>c.querySelector('table'))).map(tr=>Array.from(tr.cells).map(c=>(c.innerText||c.textContent||'').trim()));
+      if(rows.some(row=>{const n=row.map(norm);return n.includes('tipo')&&(n.includes('descricao')||n.includes('descricao da rubrica'))&&n.includes('valor');}))tables.push(rows);
+    }
+    for(const frame of doc.querySelectorAll('iframe')){try{if(frame.contentDocument)scan(frame.contentDocument);else blockedFrames++;}catch{blockedFrames++;}}
+  }
+  scan(document);
+  if(!tables.length){alert('Nenhuma relação de rubricas encontrada. Abra os detalhes da folha e tente novamente.');return;}
+  if(cpfConflict){alert('O CPF identificado na folha diverge da consulta. Confira os dados no eSocial.');return;}
+  const candidates=cardNamesFound.size?cardNamesFound:namesFound;
+  const identity={name:candidates.size===1?maskName([...candidates][0]):'',cpf:cpfsFound.size===1?[...cpfsFound][0]:''};
+  const payload={kind:'folhas-rubricas-v1',extractorVersion:toolVersion,cpf,competencia,regime,tables,blockedFrames,identity};
+  const token=new URLSearchParams(u.hash.slice(1)).get('fr');
+  const opener=window.opener;
+  let timer,port,done=false,directTab=null,directToken=null;
+  function finish(){if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',receive);window.removeEventListener('message',receiveDirect);if(port)port.close();}
+  function resultMessage(ev){if(ev.data?.kind==='fr-ok'){finish();alert('Rubricas enviadas. Volte à aba Folhas e rubricas e confira o resultado.');}else if(ev.data?.kind==='fr-error'){finish();alert(ev.data.message||'Não foi possível importar as rubricas. Confira a folha e tente novamente.');}}
+  // Folha aberta pelo caminho próprio do eSocial: cria uma aba receptora vinculada ao clique.
+  // O endereço contém apenas um token aleatório. Dados trafegam exclusivamente pelo canal local.
+  function receiveDirect(e){
+    if(done||port||e.source!==directTab||e.origin!==expectedOrigin||e.data?.kind!=='fr-direct-ready'||e.data?.token!==directToken)return;
+    const channel=new MessageChannel();port=channel.port1;port.onmessage=resultMessage;
+    try{directTab.postMessage({kind:'fr-direct-payload',token:directToken,payload},expectedOrigin,[channel.port2]);}catch{channel.port2.close();fallback();}
+  }
+  function openDirect(){
+    const target=new URL(toolUrl);
+    if(target.origin!==expectedOrigin||!(target.protocol==='https:'||(target.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(target.hostname)))){finish();alert('Para extrair uma folha aberta diretamente no eSocial, configure o extrator pela versão publicada da ferramenta (ou por uma versão local servida em localhost).');return;}
+    directToken=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+    target.search='';target.hash='fr-direct='+directToken;
+    // Navegação sem Referer: evita que o endereço da folha seja enviado ao servidor da ferramenta.
+    directTab=window.open('about:blank','_blank');
+    if(!directTab){finish();alert('O navegador bloqueou a abertura da ferramenta Folhas e rubricas. Permita pop-ups e clique novamente no extrator.');return;}
+    window.addEventListener('message',receiveDirect);timer=setTimeout(fallback,20000);
+    try{const link=directTab.document.createElement('a');link.href=target.href;link.referrerPolicy='no-referrer';directTab.document.body.append(link);link.click();}catch{fallback();}
+  }
+  // Contingência por arquivo mantida no código, desativada nesta versão.
+  function exportLocalFile(){const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='rubricas-'+competencia+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+  function fallback(){if(done)return;const wasDirect=!!directTab;finish();alert(wasDirect?'Ocorreu um problema na comunicação com a ferramenta Folhas e rubricas. Confira se a ferramenta abriu corretamente e clique novamente no extrator na folha do eSocial.':'Ocorreu um problema na comunicação com a ferramenta Folhas e rubricas. Acesse novamente o eSocial com seu perfil de atendente, informe a inscrição (CNPJ ou CPF) do empregador e, em seguida, realize uma nova consulta da folha pela ferramenta.');}
+  function receive(e){if(done||port||e.source!==opener||e.origin!==expectedOrigin||e.data?.kind!=='fr-channel'||e.data?.token!==token||!e.ports[0])return;
+    port=e.ports[0];port.onmessage=resultMessage;port.postMessage(payload);}
+  if(!opener||opener.closed||!token){openDirect();return;}
+  window.addEventListener('message',receive);timer=setTimeout(fallback,3500);
+  // Para arquivos file: a mensagem inicial precisa de '*'; não contém dados pessoais nem token.
+  try{opener.postMessage({kind:'fr-ready'},expectedOrigin==='null'?'*':expectedOrigin);}catch{fallback();}
+}
+const officialOrigin='https://www.esocial.gov.br';
+const bookmark=$('bookmarklet');
+const expectedOrigin=location.protocol==='file:'?'null':location.origin;
+const toolUrl=new URL(location.href);toolUrl.search='';toolUrl.hash='';
+bookmark.href='javascript:'+encodeURIComponent('void(('+extractor.toString()+')('+JSON.stringify(expectedOrigin)+','+JSON.stringify(TOOL_VERSION)+','+JSON.stringify(toolUrl.href)+'))');
+bookmark.addEventListener('click',e=>{e.preventDefault();setStatus('Arraste o botão Extrair rubricas para a barra de favoritos. Execute o favorito na folha aberta no eSocial.','note');});
+// Preferência local: só registra uma extração válida pelo favorito, nunca os dados da folha.
+// A confirmação só é válida para a versão publicada, inclusive em atualizações visuais.
+const bookmarkPreference='folhas-rubricas:versao-favorito-confirmada';
+function showBookmarkSetup(show){$('bookmarkSetup').classList.toggle('hidden',!show);$('setupReady').classList.toggle('hidden',show);}
+function rememberBookmark(){try{localStorage.setItem(bookmarkPreference,TOOL_VERSION);}catch{}showBookmarkSetup(false);}
+function resetBookmarkPreference(){try{localStorage.removeItem(bookmarkPreference);}catch{}showBookmarkSetup(true);}
+try{if(localStorage.getItem(bookmarkPreference)===TOOL_VERSION)showBookmarkSetup(false);}catch{}
+$('reconfigureBookmark').addEventListener('click',resetBookmarkPreference);
+// Cada aba aberta pela ferramenta conserva seu próprio token e os dados da consulta.
+// Registro exclusivamente em memória; não persiste CPF, competência ou rubricas.
+const openSheets=new Map();
+let queryRevision=0;
+function pruneClosedSheets(){for(const [child] of openSheets){if(child.closed)openSheets.delete(child);}}
+setInterval(pruneClosedSheets,30000);
+function clearImported(){ parkImportActions();$('importResults').replaceChildren();$('sheetIdentity').replaceChildren();$('sheetIdentity').classList.add('hidden');$('printSheet').replaceChildren();currentImport=null;updateSelection();toggleImportActions(false);setStatus('',''); }
+function openSheet(url,cpf,competencia,regime){
+  clearImported();pruneClosedSheets();queryRevision++;
+  // Segredo de sessão no fragmento (não é enviado ao servidor), para autenticar o canal inclusive em file:.
+  const token=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+  const sheet=new URL(url);sheet.hash='fr='+token;
+  const child=window.open(sheet.href,'_blank');
+  if(!child){setStatus('O navegador bloqueou a nova aba. Permita a abertura de pop-ups e tente novamente.','bad');return;}
+  openSheets.set(child,{child,token,cpf,competencia,regime});setStatus('Folha solicitada. Na aba do eSocial, clique no favorito Extrair rubricas.','note');
+}
+function acceptPayload(p,source,query){
+  if(!p||p.kind!=='folhas-rubricas-v1'||!validCpf(p.cpf)||!/^\d{4}(0[1-9]|1[0-2])$/.test(p.competencia)||!['RGPS','RPPS'].includes(p.regime)||!Array.isArray(p.tables)||p.tables.length>500)throw new Error('Arquivo ou dados de rubricas inválidos.');
+  if(Number(p.competencia.slice(0,4))<minYear||Number(p.competencia.slice(0,4))>maxYear)throw new Error('Competência fora do período disponível na ferramenta.');
+  if(!query||p.cpf!==query.cpf||p.competencia!==query.competencia||p.regime!==query.regime)throw new Error('CPF, competência ou regime não correspondem à consulta. Confira os campos e abra a folha correta.');
+  if(p.extractorVersion!==TOOL_VERSION){resetBookmarkPreference();throw new Error('Extrator desatualizado! Para atualizar, é só ir até a ferramenta "Folhas e rubricas" e arrastar o novo extrator para sua barra de favoritos.');}
+  const identity=p.identity||{};const maskedName=typeof identity.name==='string'&&identity.name.length<=120&&/^[\p{L}]{1,2}\*{3} [\p{L}]{1,2}\*{3}(?: \*{3})?$/u.test(identity.name)?identity.name:'';const maskedCpf=typeof identity.cpf==='string'&&/^\*{3}\.\*{3}\.[\d*]{3}-\*{2}$/.test(identity.cpf)?identity.cpf:'';
+  const groups=[];let skipped=0;
+  for(const table of p.tables){if(!Array.isArray(table)||table.length>20000||table.some(row=>!Array.isArray(row)||row.length>100||row.some(c=>typeof c!=='string'||c.length>10000)))throw new Error('Formato de tabela inválido.');const r=parseRows(table);groups.push(...r.groups);skipped+=r.skipped;}
+  if(!groups.length)throw new Error('Nenhuma rubrica reconhecida. Abra os detalhes da folha e tente novamente.');
+  if(source==='Favorito'){
+    // Uma extração válida substitui a seleção visível, sem invalidar outras abas.
+    $('cpf').value=formatCpf(query.cpf);$('ano').value=query.competencia.slice(0,4);$('mes').value=query.competencia.slice(4);$('rpps').checked=query.regime==='RPPS';
+    clearError();renderCompetencia();lastSelection=JSON.stringify(selected());queryRevision++;
+  }
+  renderImport({groups,skipped},source+' · '+p.competencia.slice(4)+'/'+p.competencia.slice(0,4)+' · '+p.regime,{name:maskedName,cpf:maskedCpf,competencia:p.competencia});
+  if(p.blockedFrames>0)setStatus($('importStatus').textContent+' Há quadros inacessíveis; confira se faltam rubricas.','note');
+}
+function selected(){return {cpf:$('cpf').value.replace(/\D/g,''),competencia:$('ano').value+$('mes').value,regime:$('rpps').checked?'RPPS':'RGPS'};}
+let lastSelection=JSON.stringify(selected());
+function invalidateIfChanged(){
+  const current=JSON.stringify(selected());
+  if(current===lastSelection)return;
+  lastSelection=current;
+  pruneClosedSheets();const hadData=openSheets.size>0||$('importResults').childElementCount>0;
+  queryRevision++;clearImported();
+  if(hadData)setStatus('Consulta alterada. Abra a folha correspondente ou extraia novamente de uma folha já aberta pela ferramenta.','note');
+}
+$('rpps').addEventListener('change',invalidateIfChanged);
+window.addEventListener('message',e=>{
+  if(e.origin!==officialOrigin||e.data?.kind!=='fr-ready')return;
+  pruneClosedSheets();const request=openSheets.get(e.source);if(!request)return;
+  const channel=new MessageChannel();
+  const timeout=setTimeout(()=>channel.port1.close(),5000);
+  channel.port1.onmessage=ev=>{clearTimeout(timeout);try{
+    if(openSheets.get(request.child)!==request||request.child.closed)throw new Error('A folha não está mais conectada. Abra novamente pela ferramenta.');
+    acceptPayload(ev.data,'Favorito',request);rememberBookmark();channel.port1.postMessage({kind:'fr-ok'});
+  }catch(err){setStatus(err.message,'bad');channel.port1.postMessage({kind:'fr-error',message:err.message});}finally{channel.port1.close();}};
+  try{e.source.postMessage({kind:'fr-channel',token:request.token},officialOrigin,[channel.port2]);}catch{clearTimeout(timeout);channel.port1.close();channel.port2.close();}
+});
+// Receptor de uma folha aberta diretamente no eSocial: sessão única, origem e aba verificadas.
+function receiveDirectExtraction(){
+  const url=new URL(location.href);const token=new URLSearchParams(url.hash.slice(1)).get('fr-direct');
+  if(!token||!/^[a-f0-9]{32}$/.test(token))return;
+  const source=window.opener;
+  history.replaceState(null,'',url.pathname+url.search);
+  if(!source||source.closed){setStatus('Não foi possível conectar à folha. Volte ao eSocial e clique novamente no extrator.','bad');return;}
+  let timer;
+  function finish(){clearTimeout(timer);window.removeEventListener('message',receive);}
+  function receive(e){
+    if(e.origin!==officialOrigin||e.source!==source||e.data?.kind!=='fr-direct-payload'||e.data?.token!==token||!e.ports[0])return;
+    finish();const port=e.ports[0];
+    try{const p=e.data.payload;acceptPayload(p,'Favorito',{cpf:p?.cpf,competencia:p?.competencia,regime:p?.regime});rememberBookmark();port.postMessage({kind:'fr-ok'});}
+    catch(err){setStatus(err.message,'bad');port.postMessage({kind:'fr-error',message:err.message});}finally{port.close();}
+  }
+  window.addEventListener('message',receive);
+  timer=setTimeout(()=>{finish();setStatus('Não foi possível receber as rubricas. Volte ao eSocial e clique novamente no extrator.','bad');},20000);
+  setStatus('Recebendo rubricas da folha aberta no eSocial…','note');
+  try{source.postMessage({kind:'fr-direct-ready',token},officialOrigin);}catch{finish();setStatus('Não foi possível conectar à folha. Volte ao eSocial e clique novamente no extrator.','bad');}
+}
+receiveDirectExtraction();
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const revision=queryRevision;const query=selected();try{if(f.size>10000000)throw new Error('Arquivo excede o limite de 10 MB.');const data=JSON.parse(await f.text());if(revision!==queryRevision)return;acceptPayload(data,'Arquivo local',query);}catch(err){if(revision===queryRevision)setStatus(err.message,'bad');}});
+$('clearImport').addEventListener('click',()=>{clearImported();queryRevision++;pruneClosedSheets();});
+$('consulta').addEventListener('reset',()=>{clearImported();queryRevision++;pruneClosedSheets();requestAnimationFrame(()=>{lastSelection=JSON.stringify(selected());});});
+</script><script>
+(()=>{const panel=document.getElementById('gettingStarted');const key='folhas-rubricas-orientacoes-lidas-v1';try{if(localStorage.getItem(key)==='1')panel.open=false;}catch{}document.getElementById('guideUnderstood').addEventListener('click',()=>{panel.open=false;try{localStorage.setItem(key,'1');}catch{}panel.querySelector('summary').focus();});})();
+</script></body></html>
