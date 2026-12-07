@@ -171,13 +171,15 @@ main{max-width:1440px}.import-card{max-width:none}.table-scroll{overflow:visible
 /* Destaque exclusivo do extrator. */
 #bookmarklet{background-color:var(--extractor)!important;color:#fff!important}
 #bookmarklet:hover{background-color:var(--extractor-hover)!important}
+
+.guide-finish{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:17px;padding:14px 15px;background:#f4f4f5;border:1px solid var(--line);border-radius:5px}.guide-finish-text{flex:1;min-width:200px;display:flex;flex-direction:column;gap:3px}.guide-finish-text strong{font-size:13px;color:var(--primary)}.guide-finish-text span{font-size:12px;line-height:1.45;color:var(--muted)}.guide-finish #guideUnderstood{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 17px;white-space:nowrap}.guide-card>summary .guide-reopen{margin-left:auto;font-weight:400;font-size:12px;color:var(--muted)}.guide-card:not([open]) .guide-chevron{margin-left:0}.guide-card[open] .guide-reopen{display:none}@media(max-width:450px){.guide-finish-text{min-width:0;flex-basis:100%}.guide-finish #guideUnderstood{width:100%}.guide-card>summary .guide-reopen{font-size:11px}}
 </style></head><body>
 <header><div class="wrap"><h1>Abono Salarial - Folhas e rubricas</h1><p>Acesso às folhas de pagamento no eSocial</p></div></header>
 <main>
 <a class="back-home" href="index.html">← Voltar à central de ferramentas</a>
-<div class="intro"><span class="tag" id="toolVersion" data-version="0.46"></span></div>
+<div class="intro"><span class="tag" id="toolVersion" data-version="0.47"></span></div>
 <details class="guide-card" id="gettingStarted" open>
-<summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Antes de começar</span><svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Antes de começar</span><span class="guide-reopen">Consultar orientações</span><svg class="guide-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <div class="guide-content">
 <h3>Orientações iniciais</h3>
 <ol>
@@ -192,7 +194,7 @@ main{max-width:1440px}.import-card{max-width:none}.table-scroll{overflow:visible
 <p>A consulta e a extração das rubricas são realizadas pelo próprio usuário, utilizando sua sessão autenticada no eSocial.</p>
 <p>Nenhum dado pessoal, informação remuneratória ou conteúdo das folhas de pagamento é armazenado permanentemente pela ferramenta ou enviado a servidores externos. Todo o processamento ocorre localmente, no navegador do usuário.</p>
 </div>
-<div class="actions"><button type="button" class="secondary" id="guideUnderstood">Entendi</button></div>
+<div class="guide-finish"><div class="guide-finish-text"><strong>Já leu as orientações?</strong><span>Feche este painel para facilitar a consulta. Você pode reabri-lo a qualquer momento.</span></div><button type="button" class="primary" id="guideUnderstood"><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Entendi, continuar</button></div>
 </div></details>
 <section class="card tool-card" aria-labelledby="titulo">
 <div class="head"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4M8 18h4"/></svg></span><div><h2 id="titulo">Consultar folha de pagamento</h2><p>Informe os dados do trabalhador e a competência.</p></div></div>
