@@ -63,32 +63,41 @@ th{font-size:13px;font-weight:600;color:var(--primary-hover);background:#eee}tr.
 @media(max-width:700px){header{padding:23px 18px}main{padding:22px 14px 30px}.head,.content{padding:17px}.section-icon{width:42px;height:42px}h2{font-size:20px}}
 @media(max-width:420px){.fields{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}.metric{padding:9px 7px}.metric strong{font-size:23px}}
 @media print{body{background:white}header{background:white;color:var(--ink);padding:10px 0;border-top:0}header p{color:var(--muted)}.actions,.intro,.back-home{display:none}main{padding:10px 0}.grid{display:block}.card{margin-bottom:15px;break-inside:avoid;box-shadow:none}}
+
+.print-action{display:inline-flex;align-items:center;margin:0 0 0 auto}.print-action[hidden]{display:none!important}.print-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:11px;min-height:28px;padding:4px 9px;border:1px solid #18181b;background:#18181b;color:#fff;white-space:nowrap;border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.12)}.print-button:hover{background:#09090b;border-color:#09090b}.print-button:focus-visible{outline:2px solid #18181b;outline-offset:2px}.actions{gap:5px}.actions .primary,.actions .secondary:not(.print-button){padding-inline:12px}.actions .link{padding-inline:3px;font-size:12px}.print-button svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.print-report{display:none}
+@page{size:A4;margin:12mm 16mm}
+@media print{
+ body.printing-report{background:#fff;color:#18181b;font:10pt/1.4 Arial,sans-serif}body.printing-report>header,body.printing-report>main{display:none!important}.printing-report .print-report:not([hidden]){display:block!important}.print-action,.print-report[hidden]{display:none!important}
+ .print-report{max-width:180mm;margin:0 auto;font-variant-numeric:tabular-nums;print-color-adjust:exact;-webkit-print-color-adjust:exact}.pr-head{border-top:5pt solid #18181b;border-bottom:1pt solid #18181b;padding:5pt 0 7pt}.pr-kicker{font-size:8pt;letter-spacing:.8pt;text-transform:uppercase;color:#52525b;font-weight:bold}.pr-head h1{font-size:23pt;line-height:1.1;margin:6pt 0 4pt;font-weight:700}.pr-head p{font-size:12pt;margin:0;color:#3f3f46}.pr-meta{display:flex;justify-content:space-between;gap:8pt;font-size:8.5pt;color:#52525b;margin:6pt 0 8pt}.pr-section{margin:0 0 8pt;break-inside:avoid}.pr-section h2{font:700 11pt/1.3 Arial,sans-serif;border-bottom:1pt solid #a1a1aa;padding-bottom:5pt;margin:0 0 6pt}.pr-table{margin:0;font-size:9.5pt}.pr-table td,.pr-table th{padding:3pt 6pt;border-bottom:.5pt solid #d4d4d8}.pr-input td:last-child{text-align:right;font-weight:600}.pr-result{border:1pt solid #a1a1aa;border-radius:5pt;overflow:hidden}.pr-value{background:#18181b;color:white;padding:7pt 13pt}.pr-value span{display:block;font-size:9pt}.pr-value strong{display:block;font-size:23pt;line-height:1.2;margin-top:4pt}.pr-body{padding:6pt 12pt}.pr-body .metrics{gap:6pt}.pr-body .metric{background:#f4f4f5;border-color:#d4d4d8;padding:7pt 8pt}.pr-body .metric span{font-size:9pt;min-height:0;margin-bottom:4pt}.pr-body .metric strong{font-size:18pt;color:#18181b}.pr-body .result-label{margin:6pt 0 4pt;font-size:8pt}.pr-body .parcela{height:25pt;min-width:27pt;font-size:10pt}.pr-body .legend{font-size:8pt;margin:5pt 0 0}.pr-body .detail{font-size:9pt;margin:8pt 0 0}.pr-body .warn{font-size:8.5pt;padding:6pt 8pt;margin:6pt 0 0;background:#fff7e8;border-color:#efdbb6}.pr-note{font-size:8.5pt;margin:6pt 0 0;color:#3f3f46}.pr-reference{font-size:8.5pt}.pr-reference th,.pr-reference td{padding:3pt 6pt}.pr-reference tr.active td{background:#e4e4e7;font-weight:bold}.pr-warning{border:1pt solid #a1a1aa;border-left:3pt solid #18181b;padding:6pt 9pt;break-inside:avoid;font-size:8.5pt;margin:5pt 0}.pr-warning p{margin:3pt 0 0}.pr-footer{border-top:.75pt solid #a1a1aa;padding-top:6pt;font-size:8pt;color:#52525b;display:flex;justify-content:space-between;gap:10pt}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap"><h1>Seguro-Desemprego - Dias entre datas</h1><p>Cálculo de dias e parcelas</p></div></header>
 <main>
 <a class="back-home" href="index.html">← Voltar à central de ferramentas</a>
-<div class="intro"><span class="tag">Versão 1.5</span></div>
+<div class="intro"><span class="tag">Versão 1.8</span></div>
 <div class="grid">
 <section class="card"><div class="head"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-11 0v2h4v-2"/></svg></span><div><h2>Demissão e reemprego</h2><p>Quantidade de parcelas pelo tempo de desemprego.</p></div></div><div class="content">
-<form id="form2"><div class="fields"><div><label for="dem2">Data da demissão</label><input id="dem2" type="date" required></div><div><label for="reemp">Data do reemprego</label><input id="reemp" type="date" required></div></div><div class="actions"><button class="primary" type="submit">Calcular parcelas</button><button class="secondary" type="reset">Limpar</button><button class="link" type="button" id="example2">Testar exemplo</button></div></form>
+<form id="form2"><div class="fields"><div><label for="dem2">Data da demissão</label><input id="dem2" type="date" required></div><div><label for="reemp">Data do reemprego</label><input id="reemp" type="date" required></div></div><div class="actions"><button class="primary" type="submit">Calcular parcelas</button><button class="secondary" type="reset">Limpar</button><button class="link" type="button" id="example2">Testar exemplo</button><div class="print-action" id="printAction2" hidden><button class="secondary print-button" type="button" id="print2" aria-label="Imprimir demonstrativo de demissão e reemprego"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v7H6zM18 12h1"/></svg>Imprimir</button></div></div></form>
 <div class="result" id="out2" aria-live="polite"><div class="placeholder">O resultado do cálculo será exibido aqui.</div></div>
 <details open><summary>Tabela de referência</summary><table><thead><tr><th>Dias em desemprego</th><th>Parcelas</th></tr></thead><tbody id="ranges"></tbody></table><p class="small" style="margin-top:10px">A 6ª e a 7ª parcelas são adicionais, quando existentes. O resultado não confirma a quantidade habilitada no sistema.</p></details>
 </div></section>
 <section class="card"><div class="head"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v8m-4-4h8"/></svg></span><div><h2>Benefício previdenciário</h2><p>Apuração das parcelas considerando DIB e DCB.</p></div></div><div class="content">
 <form id="form1"><div class="fields"><div><label for="dem1">Data da demissão</label><input type="date" id="dem1" required></div><div><label for="n">Parcelas no sistema</label><select id="n" required><option value="" selected>Selecione</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div><div><label for="dib">DIB — Início do benefício</label><input type="date" id="dib" required></div><div><label for="dcb">DCB — Cessação do benefício</label><input type="date" id="dcb" required></div></div>
-<div class="actions"><button class="primary" type="submit">Calcular parcelas</button><button class="secondary" type="reset">Limpar</button><button class="link" type="button" id="example">Testar exemplo</button></div></form>
+<div class="actions"><button class="primary" type="submit">Calcular parcelas</button><button class="secondary" type="reset">Limpar</button><button class="link" type="button" id="example">Testar exemplo</button><div class="print-action" id="printAction1" hidden><button class="secondary print-button" type="button" id="print1" aria-label="Imprimir demonstrativo de benefício previdenciário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v7H6zM18 12h1"/></svg>Imprimir</button></div></div></form>
 <div class="result" id="out1" aria-live="polite"><div class="placeholder">O resultado da apuração será exibido aqui.</div></div>
 <details><summary>Como o cálculo funciona</summary><p class="small" style="margin-top:10px">Dias até o benefício: diferença entre DIB e demissão (mínimo zero). Dias em benefício: contagem inclusiva entre a data aplicável e a DCB, conforme a fórmula original. Saldo: 30 × parcelas no sistema − dias em benefício. A seleção das parcelas segue a matriz da aba Plan2, inclusive suas regras específicas de limite.</p></details>
 </div></section>
 </div>
 <div class="footer"><p>Atenção especial ao analisar combinações que envolvam 6 ou 7 parcelas. Não utilizar isoladamente para decidir requerimentos. Nenhum dado é enviado à internet.</p></div>
 </main>
+<article id="printReport" class="print-report" aria-label="Demonstrativo de cálculo" hidden></article>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const day=86400000;
+const calculatedAt={};
 const ranges=[[29,'Até 29','Sem direito (0)'],[44,'30 a 44','1 parcela'],[74,'45 a 74','2 parcelas'],[104,'75 a 104','3 parcelas'],[134,'105 a 134','4 parcelas'],[164,'135 a 164','5 parcelas'],[194,'165 a 194','6 parcelas'],[224,'195 a 224','7 parcelas'],[Infinity,'225 ou mais','Todas']];
 function band(d){return ranges.findIndex(r=>d<=r[0]);}
 function count(d){return Math.min(7,band(d));}
@@ -161,7 +170,7 @@ function calculate1(dem,dib,dcb,n){
 }
 function date(id){return Date.parse($(id).value+'T00:00:00Z')/day;}
 function list(a){return a.length?a.map(x=>x+'ª').join(', '):'Nenhuma';}
-function err(id,msg){$(id).innerHTML='<div class="error" role="alert">'+msg+'</div>';}
+function err(id,msg){$('printAction'+id.slice(-1)).hidden=true;$(id).innerHTML='<div class="error" role="alert">'+msg+'</div>';}
 function metric(label,value){return `<div class="metric"><span>${label}</span><strong>${value}</strong></div>`;}
 function render1(){
  const dem=date('dem1'),dib=date('dib'),dcb=date('dcb'),n=Number($('n').value);
@@ -171,11 +180,12 @@ function render1(){
  const r=calculate1(dem,dib,dcb,n);const issue=typeof r.rawLast!=='string'||/^erro/.test(String(r.rawLast));
  const slots=Array.from({length:n},(_,i)=>`<span class="parcela ${r.parcels.includes(i+1)?'yes':''}" aria-label="${i+1}ª parcela: ${r.parcels.includes(i+1)?'indicada':'não indicada'}">${i+1}ª</span>`).join('');
  $('out1').innerHTML=`<div class="metrics">${metric('Dias em benefício',r.benefit)}${metric('Dias até o benefício',r.before)}${metric('Saldo de dias',r.balance<=0?'—':r.balance)}</div><div class="result-label">Parcelas indicadas pela planilha</div><div class="parcelas">${slots}</div><div class="legend"><span><i></i>Indicada</span><span><i class="no"></i>Não indicada</span></div><div class="summary">${r.parcels.length?r.parcels.length+' de '+n+' parcelas indicadas':'Nenhuma parcela indicada'}</div><div class="detail">Antes do benefício: <strong>${list(r.prior)}</strong><br>Seleção complementar da matriz: <strong>${list(r.later)}</strong><br>Saldo calculado: ${r.balance} dia(s).</div>${issue?'<div class="warn">A matriz original devolveu um valor vazio, zero, falso ou erro na seleção complementar. Confira o caso manualmente; a ausência de indicação não equivale a indeferimento.</div>':''}${n>=6?'<div class="warn">A matriz original possui possíveis inconsistências para parcelas adicionais. Resultado sujeito a conferência manual.</div>':''}`;
+ calculatedAt[1]=new Date();$('printAction1').hidden=false;
 }
 function drawRanges(active=-1){$('ranges').innerHTML=ranges.map((r,i)=>`<tr class="${i===active?'active':''}"><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');}
-function render2(){const dem=date('dem2'),reemp=date('reemp');drawRanges();if(![dem,reemp].every(Number.isFinite))return err('out2','Preencha as duas datas.');const d=reemp-dem;if(d<0)return err('out2','A data do reemprego não pode ser anterior à demissão.');const b=band(d);drawRanges(b);$('out2').innerHTML=`<div class="metric"><span style="min-height:0">Dias em desemprego</span><strong>${d}</strong></div><div class="result-label">Quantidade de parcelas pela tabela</div><div class="big">${ranges[b][2]}</div><div class="detail">Faixa de referência: ${ranges[b][1]} dias.</div>`;}
+function render2(){const dem=date('dem2'),reemp=date('reemp');drawRanges();if(![dem,reemp].every(Number.isFinite))return err('out2','Preencha as duas datas.');const d=reemp-dem;if(d<0)return err('out2','A data do reemprego não pode ser anterior à demissão.');const b=band(d);drawRanges(b);$('out2').innerHTML=`<div class="metric"><span style="min-height:0">Dias em desemprego</span><strong>${d}</strong></div><div class="result-label">Quantidade de parcelas pela tabela</div><div class="big">${ranges[b][2]}</div><div class="detail">Faixa de referência: ${ranges[b][1]} dias.</div>`;calculatedAt[2]=new Date();$('printAction2').hidden=false;}
 $('form1').addEventListener('submit',e=>{e.preventDefault();render1();});$('form2').addEventListener('submit',e=>{e.preventDefault();render2();});
-for(const i of [1,2]){$('form'+i).addEventListener('reset',()=>{$('out'+i).innerHTML='<div class="placeholder">O resultado do cálculo será exibido aqui.</div>';if(i===2)drawRanges();});$('form'+i).addEventListener('input',()=>{$('out'+i).innerHTML='<div class="placeholder">Clique em Calcular parcelas para atualizar o resultado.</div>';if(i===2)drawRanges();});}
+for(const i of [1,2]){$('form'+i).addEventListener('reset',()=>{$('printAction'+i).hidden=true;$('out'+i).innerHTML='<div class="placeholder">O resultado do cálculo será exibido aqui.</div>';if(i===2)drawRanges();});$('form'+i).addEventListener('input',()=>{$('printAction'+i).hidden=true;$('out'+i).innerHTML='<div class="placeholder">Clique em Calcular parcelas para atualizar o resultado.</div>';if(i===2)drawRanges();});}
 // Bases de exemplos fictícios para testar as duas calculadoras.
 const examples1 = [
  {dem1:'2023-10-02',dib:'2024-01-10',dcb:'2024-02-23',n:'5'},
@@ -218,4 +228,29 @@ function fillExample(example,render){
 $('example').addEventListener('click',()=>fillExample(pick1(),render1));
 $('example2').addEventListener('click',()=>fillExample(example2,render2));
 drawRanges();
+
+// Relatórios independentes: reutilizam exatamente os resultados apresentados.
+function formattedDate(id){const [y,m,d]=$(id).value.split('-');return `${d}/${m}/${y}`;}
+function buildReport(i){
+ if($('printAction'+i).hidden)return false;
+ const isBenefit=i===1;
+ const title=isBenefit?'Benefício previdenciário':'Demissão e reemprego';
+ const rows=isBenefit?[["Data da demissão",formattedDate('dem1')],["Parcelas no sistema",$('n').value],["DIB — Início do benefício",formattedDate('dib')],["DCB — Cessação do benefício",formattedDate('dcb')]]:[["Data da demissão",formattedDate('dem2')],["Data do reemprego",formattedDate('reemp')]];
+ const result=$('out'+i).cloneNode(true);
+ const headline=result.querySelector(isBenefit?'.summary':'.big');
+ const hero=headline.textContent;headline.remove();
+ if(!isBenefit)result.querySelector('.result-label').remove();
+ const body=result.innerHTML;
+ const ref=isBenefit?`<p class="pr-note">Dias até o benefício: diferença entre DIB e demissão (mínimo zero). Dias em benefício: contagem inclusiva conforme a fórmula original. Saldo: 30 × parcelas no sistema − dias em benefício. A seleção segue a matriz da aba Plan2, inclusive suas regras específicas de limite.</p>`:`<table class="pr-table pr-reference"><thead><tr><th>Dias em desemprego</th><th>Parcelas</th></tr></thead><tbody>${$('ranges').innerHTML}</tbody></table><p class="pr-note">A faixa aplicável está destacada. A 6ª e a 7ª parcelas são adicionais, quando existentes. O resultado não confirma a quantidade habilitada no sistema.</p>`;
+ const timestamp=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'}).format(calculatedAt[i]);
+ $('printReport').innerHTML=`<div class="pr-head"><div class="pr-kicker">Central de Ferramentas — Seguro e Abono · Ferramenta auxiliar independente</div><h1>Seguro-Desemprego</h1><p>Demonstrativo de cálculo — ${title}</p></div><div class="pr-meta"><span>Data do cálculo: ${timestamp}</span><span>Dias entre datas · Versão 1.8</span></div><section class="pr-section"><h2>01. Dados utilizados no cálculo</h2><table class="pr-table pr-input"><tbody>${rows.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table></section><section class="pr-section"><h2>02. Resultado do cálculo</h2><div class="pr-result"><div class="pr-value"><span>${isBenefit?'Parcelas indicadas pela planilha':'Quantidade de parcelas pela tabela'}</span><strong>${hero}</strong></div><div class="pr-body">${body}</div></div><p class="pr-note">Resultado indicativo, condicionado à conferência dos dados e dos requisitos do benefício.</p></section><section class="pr-section"><h2>03. ${isBenefit?'Critérios do cálculo':'Tabela de referência'}</h2>${ref}</section><aside class="pr-warning"><strong>Advertência — ferramenta não oficial</strong><p>Este demonstrativo é gerado por ferramenta auxiliar independente, não integrante dos sistemas oficiais do Ministério do Trabalho e Emprego. O resultado não representa reconhecimento do direito, garantia de habilitação, concessão ou indeferimento do benefício. Não utilize isoladamente para decidir requerimentos. Atenção especial às combinações com 6 ou 7 parcelas. Prevalece a apuração do sistema oficial.</p></aside><div class="pr-footer"><span>Central de Ferramentas — Seguro e Abono</span><span>${title}</span></div>`;
+ $('printReport').hidden=false;document.body.classList.add('printing-report');return true;
+}
+function finishPrint(){document.body.classList.remove('printing-report');$('printReport').hidden=true;}
+function printSelected(i){if(buildReport(i))window.print();}
+for(const i of [1,2]){
+ $('print'+i).addEventListener('click',()=>printSelected(i));
+ $('form'+i).addEventListener('change',()=>{$('printAction'+i).hidden=true;$('out'+i).innerHTML='<div class="placeholder">Clique em Calcular parcelas para atualizar o resultado.</div>';if(i===2)drawRanges();});
+}
+window.addEventListener('afterprint',finishPrint);
 </script></body></html>
